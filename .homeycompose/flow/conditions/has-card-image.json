@@ -1,0 +1,84 @@
+{
+  "id": "has-card-image",
+  "title": {
+    "en": "Card image is set",
+    "nl": "Kaartafbeelding is ingevuld",
+    "de": "Kartenbild ist gesetzt",
+    "fr": "L’image de carte est définie",
+    "it": "L’immagine del biglietto è impostata",
+    "sv": "Kortbild är angiven",
+    "no": "Kortbilde er angitt",
+    "es": "La imagen de tarjeta está definida",
+    "da": "Kortbillede er angivet",
+    "ru": "Изображение открытки задано",
+    "pl": "Obraz kartki jest ustawiony",
+    "ko": "카드 이미지가 설정됨",
+    "ar": "تم تعيين صورة البطاقة"
+  },
+  "titleFormatted": {
+    "en": "Card image [[imageUrl]] !{{is|is not}} set",
+    "nl": "Kaartafbeelding [[imageUrl]] !{{is|is niet}} ingevuld",
+    "de": "Kartenbild [[imageUrl]] !{{ist|ist nicht}} gesetzt",
+    "fr": "L’image de carte [[imageUrl]] !{{est|n’est pas}} définie",
+    "it": "L’immagine del biglietto [[imageUrl]] !{{è|non è}} impostata",
+    "sv": "Kortbild [[imageUrl]] !{{är|är inte}} angiven",
+    "no": "Kortbilde [[imageUrl]] !{{er|er ikke}} angitt",
+    "es": "La imagen de tarjeta [[imageUrl]] !{{está|no está}} definida",
+    "da": "Kortbillede [[imageUrl]] !{{er|er ikke}} angivet",
+    "ru": "Изображение открытки [[imageUrl]] !{{задано|не задано}}",
+    "pl": "Obraz kartki [[imageUrl]] !{{jest|nie jest}} ustawiony",
+    "ko": "카드 이미지 [[imageUrl]]이(가) !{{설정되어 있습니다|설정되어 있지 않습니다}}",
+    "ar": "صورة البطاقة [[imageUrl]] !{{معيّنة|غير معيّنة}}"
+  },
+  "hint": {
+    "en": "Drop the Image URL tag of the birthday in the field. Use it to send the message without an image when no card link was entered.",
+    "nl": "Sleep de tag Afbeeldings-URL van de jarige in het veld. Gebruik dit om het bericht zonder afbeelding te sturen als er geen kaartlink is ingevuld.",
+    "de": "Ziehe das Tag Bild-URL des Geburtstagskindes in das Feld. So sendest du die Nachricht ohne Bild, wenn kein Kartenlink eingetragen ist.",
+    "fr": "Glissez la balise URL de l’image dans le champ. Permet d’envoyer le message sans image si aucun lien de carte n’est renseigné.",
+    "it": "Trascina il tag URL immagine nel campo. Usalo per inviare il messaggio senza immagine se non è stato inserito alcun link al biglietto.",
+    "sv": "Dra taggen Bild-URL till fältet. Använd det för att skicka meddelandet utan bild när ingen kortlänk har angetts.",
+    "no": "Dra taggen Bilde-URL inn i feltet. Bruk dette for å sende meldingen uten bilde når ingen kortlenke er angitt.",
+    "es": "Arrastra la etiqueta URL de imagen al campo. Úsalo para enviar el mensaje sin imagen si no se ha indicado ningún enlace de tarjeta.",
+    "da": "Træk tagget Billed-URL ind i feltet. Brug det til at sende beskeden uden billede, når der ikke er angivet et kortlink.",
+    "ru": "Перетащите тег URL изображения в поле. Так сообщение можно отправить без картинки, если ссылка на открытку не указана.",
+    "pl": "Przeciągnij tag URL obrazu do pola. Dzięki temu wyślesz wiadomość bez obrazu, gdy nie podano linku do kartki.",
+    "ko": "이미지 URL 태그를 필드에 넣으세요. 카드 링크가 없을 때 이미지 없이 메시지를 보내는 데 사용합니다.",
+    "ar": "اسحب وسم رابط الصورة إلى الحقل. استخدمه لإرسال الرسالة بدون صورة عندما لا يوجد رابط بطاقة."
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "imageUrl",
+      "title": {
+        "en": "Image URL",
+        "nl": "Afbeeldings-URL",
+        "de": "Bild-URL",
+        "fr": "URL de l’image",
+        "it": "URL immagine",
+        "sv": "Bild-URL",
+        "no": "Bilde-URL",
+        "es": "URL de imagen",
+        "da": "Billed-URL",
+        "ru": "URL изображения",
+        "pl": "URL obrazu",
+        "ko": "이미지 URL",
+        "ar": "رابط الصورة"
+      },
+      "placeholder": {
+        "en": "https://",
+        "nl": "https://",
+        "de": "https://",
+        "fr": "https://",
+        "it": "https://",
+        "sv": "https://",
+        "no": "https://",
+        "es": "https://",
+        "da": "https://",
+        "ru": "https://",
+        "pl": "https://",
+        "ko": "https://",
+        "ar": "https://"
+      }
+    }
+  ]
+}

@@ -1,17 +1,3 @@
-Cumpleaños para Homey
+No vuelvas a olvidar un cumpleaños, un aniversario de boda o un día en memoria de alguien. Tenlo todo en una sola lista: añade a las personas a mano, importa un archivo CSV o suscríbete a un calendario iCal como Google Calendar. A la hora que elijas, Homey te lo recuerda el mismo día y, si quieres, unos días antes, para que aún tengas tiempo de comprar un regalo.
 
-Gestiona cumpleaños y recibe recordatorios fiables en Homey. También puedes usar aplicaciones como WhatsApp for Homey para enviar una felicitación personal directamente a la persona que cumple años.
-
-Funciones:
-- Añadir, editar, buscar y filtrar cumpleaños por categoría.
-- Usar datos, edad, categoría e imágenes en tokens de Flow.
-- Activar Flows para los cumpleaños de hoy y los próximos.
-- Suscribirse a calendarios iCal en línea, incluidos calendarios compartidos de Google.
-- Importar archivos de calendario .ics locales.
-- Utiliza la zona horaria configurada en el Homey del usuario.
-
-Uso:
-Instala la aplicación, abre sus ajustes y añade cumpleaños manualmente o impórtalos mediante CSV, una URL de suscripción iCal o un archivo .ics. Las listas y los Flows existentes siguen siendo compatibles.
-
-Idiomas compatibles:
-Inglés, neerlandés, alemán, francés, italiano, sueco, noruego, español, danés, ruso, polaco, coreano y árabe.
+¿Quieres felicitar a alguien de forma personal? Envía un mensaje con aplicaciones como WhatsApp for Homey, con el nombre y la edad añadidos automáticamente y, si quieres, la imagen de una tarjeta. Los widgets del panel muestran quién cumple años hoy, este mes y próximamente, y quien nació un 29 de febrero tampoco se queda sin felicitación.

@@ -1,17 +1,3 @@
-Födelsedagar för Homey
+Glöm aldrig mer en födelsedag, bröllopsdag eller minnesdag. Samla allt i en enda lista: lägg till personer för hand, importera en CSV-fil eller prenumerera på en iCal-kalender som Google Kalender. Vid en tid du själv väljer påminner Homey dig på själva dagen och, om du vill, några dagar innan, så att du hinner köpa en present.
 
-Hantera födelsedagar och få tillförlitliga påminnelser i Homey. Du kan också använda appar som WhatsApp for Homey för att skicka personliga gratulationer direkt till den som fyller år.
-
-Funktioner:
-- Lägg till, redigera, sök och filtrera födelsedagar efter kategori.
-- Använd födelsedagsuppgifter, ålder, kategori och bilder i Flow-tokens.
-- Starta Flows för dagens och kommande födelsedagar.
-- Prenumerera på iCal-kalendrar online, inklusive delade Google-kalendrar.
-- Importera lokala .ics-kalenderfiler.
-- Använder tidszonen som är inställd på användarens Homey.
-
-Användning:
-Installera appen, öppna appinställningarna och lägg till födelsedagar manuellt eller importera dem via CSV, en iCal-prenumerationsadress eller en .ics-fil. Befintliga listor och Flows stöds fortsatt.
-
-Språk som stöds:
-Engelska, nederländska, tyska, franska, italienska, svenska, norska, spanska, danska, ryska, polska, koreanska och arabiska.
+Vill du gratulera någon personligt? Skicka ett meddelande via appar som WhatsApp for Homey, där förnamn och ålder fylls i automatiskt, gärna med ett gratulationskort som bild. Widgets på instrumentpanelen visar vem som fyller år i dag, den här månaden och snart, och även den som fyller år den 29 februari blir ihågkommen.

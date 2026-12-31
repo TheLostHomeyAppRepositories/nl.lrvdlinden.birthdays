@@ -19,7 +19,8 @@
       "back": "뒤로",
       "add": "추가",
       "comingSoon": "출시 예정",
-      "loadError": "데이터 저장 오류!"
+      "loadError": "데이터 저장 오류!",
+      "options": "옵션"
     },
     "person": {
       "placeholders": {
@@ -40,7 +41,18 @@
       "category": "카테고리",
       "add": "사람 추가",
       "save": "저장",
-      "cancel": "취소"
+      "cancel": "취소",
+      "eventType": "이벤트 유형",
+      "eventTypes": {
+        "birthday": "생일",
+        "anniversary": "결혼기념일",
+        "memorial": "기일",
+        "other": "기타"
+      },
+      "paused": "메시지 일시 중지",
+      "pausedHint": "일시 중지된 동안에는 이 사람에 대한 Flow나 알림이 실행되지 않습니다.",
+      "imageUrlHint": "카드 이미지를 보내지 않으려면 비워 두세요.",
+      "messageHint": "자리 표시자: {name} {firstname} {age} {category} {days}. 예: \"{firstname}님, {age}번째 생일 축하해요!\""
     },
     "title": "생일 설정",
     "description": "받고 싶은 생일 알림을 여기에서 설정하세요.",
@@ -58,7 +70,24 @@
       "edit": "수정",
       "delete": "삭제",
       "searchPlaceholder": "이름, 카테고리 또는 연락처 검색",
-      "allCategories": "모든 카테고리"
+      "allCategories": "모든 카테고리",
+      "thisMonth": "이번 달",
+      "later": "이후",
+      "today": "오늘",
+      "tomorrow": "내일",
+      "inDays": {
+        "one": "1일 후",
+        "two": "__count__일 후",
+        "few": "__count__일 후",
+        "many": "__count__일 후",
+        "other": "__count__일 후"
+      },
+      "paused": "일시 중지됨",
+      "types": {
+        "anniversary": "결혼기념일",
+        "memorial": "기일",
+        "other": "기타"
+      }
     },
     "ical": {
       "title": "iCal 캘린더",
@@ -91,6 +120,29 @@
       "apiUnavailable": "iCal 연결을 사용할 수 없습니다. 앱을 다시 시작하거나 재설치하세요.",
       "syncFailed": "__count__개 캘린더를 동기화하지 못했습니다. 캘린더 아래의 오류를 확인하세요.",
       "noEvents": "지원되는 캘린더 항목을 찾지 못했습니다."
+    },
+    "options": {
+      "title": "옵션",
+      "notifications": "알림",
+      "notifyEnabled": "당일에 Homey 알림 보내기",
+      "notifyTime": "알림 시간",
+      "notifyDaysBefore": "미리 알림도 받기",
+      "off": "끄기",
+      "daysBefore": {
+        "one": "1일 전",
+        "two": "__count__일 전",
+        "few": "__count__일 전",
+        "many": "__count__일 전",
+        "other": "__count__일 전"
+      },
+      "notifyInfo": "Homey가 이 알림을 직접 타임라인에 올리므로 Flow가 필요 없습니다.",
+      "leapDay": "2월 29일",
+      "leapDayLabel": "윤년이 아닌 해의 기념일",
+      "feb28": "2월 28일",
+      "mar1": "3월 1일",
+      "leapDayInfo": "2월 29일에 태어난 사람에게 적용됩니다.",
+      "saved": "저장됨",
+      "saveError": "설정을 저장할 수 없습니다:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
     "no_export": "내보낼 생일이 없습니다.",
     "clear_confirm": "모든 생일을 삭제하시겠습니까? 되돌릴 수 없습니다.",
     "clear_success": "모든 생일이 삭제되었습니다."
+  },
+  "more_apps": {
+    "section": "둘러보기",
+    "title": "개발자의 다른 앱",
+    "subtitle": "iPhone, iPad, Apple TV 및 Homey용 앱",
+    "action": "보기",
+    "aria": "개발자 웹사이트에서 개발자의 다른 앱 보기"
   }
 }

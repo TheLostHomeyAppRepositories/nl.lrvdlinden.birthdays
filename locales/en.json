@@ -24,7 +24,18 @@
         "category": "Select or enter a category",
         "message": "e.g. Happy birthday John 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Event type",
+      "eventTypes": {
+        "birthday": "Birthday",
+        "anniversary": "Wedding anniversary",
+        "memorial": "Memorial",
+        "other": "Other"
+      },
+      "paused": "Pause messages",
+      "pausedHint": "While paused, no Flows or notifications are started for this person.",
+      "imageUrlHint": "Leave empty to send no card image.",
+      "messageHint": "Placeholders: {name} {firstname} {age} {category} {days}. Example: \"Happy birthday {firstname}, {age} years!\""
     },
     "personList": {
       "title": "Persons",
@@ -37,7 +48,24 @@
       "edit": "Edit",
       "delete": "Delete",
       "searchPlaceholder": "Search name, category or contact details",
-      "allCategories": "All categories"
+      "allCategories": "All categories",
+      "thisMonth": "This month",
+      "later": "Later",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": {
+        "one": "in 1 day",
+        "two": "in __count__ days",
+        "few": "in __count__ days",
+        "many": "in __count__ days",
+        "other": "in __count__ days"
+      },
+      "paused": "Paused",
+      "types": {
+        "anniversary": "Anniversary",
+        "memorial": "Memorial",
+        "other": "Other"
+      }
     },
     "main": {
       "subtitle": "Manage birthdays, reminders and your birthday list.",
@@ -55,7 +83,8 @@
       "back": "Back",
       "add": "Add",
       "comingSoon": "Coming soon",
-      "loadError": "Error saving data!"
+      "loadError": "Error saving data!",
+      "options": "Options"
     },
     "ical": {
       "title": "iCal calendars",
@@ -88,6 +117,29 @@
       "apiUnavailable": "The iCal connection is not available. Restart or reinstall the app.",
       "syncFailed": "Synchronization failed for __count__ calendar(s). See the error below the calendar.",
       "noEvents": "No supported calendar items were found."
+    },
+    "options": {
+      "title": "Options",
+      "notifications": "Notifications",
+      "notifyEnabled": "Send me a Homey notification on the day",
+      "notifyTime": "Notification time",
+      "notifyDaysBefore": "Also remind me in advance",
+      "off": "Off",
+      "daysBefore": {
+        "one": "1 day before",
+        "two": "__count__ days before",
+        "few": "__count__ days before",
+        "many": "__count__ days before",
+        "other": "__count__ days before"
+      },
+      "notifyInfo": "Homey posts these notifications to your timeline itself, so no Flows are needed.",
+      "leapDay": "29 February",
+      "leapDayLabel": "In non-leap years, celebrate on",
+      "feb28": "28 February",
+      "mar1": "1 March",
+      "leapDayInfo": "For persons born on 29 February.",
+      "saved": "Saved",
+      "saveError": "Could not save the setting:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
   },
   "menu": {
     "title": "Birthdays"
+  },
+  "more_apps": {
+    "section": "Discover",
+    "title": "More apps from the developer",
+    "subtitle": "Apps for iPhone, iPad, Apple TV and Homey",
+    "action": "View",
+    "aria": "View more apps from the developer on the developer's website"
   }
 }

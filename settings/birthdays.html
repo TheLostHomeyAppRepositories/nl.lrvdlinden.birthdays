@@ -153,6 +153,23 @@
                 <span class="homey-form-checkbox-checkmark"></span>
                 <span class="homey-form-checkbox-text" data-i18n="settings.person.babyCheckbox"></span>
               </label>        
+
+              <div class="homey-form-group bd-event-type-group">
+                <label class="homey-form-label" for="eventType" data-i18n="settings.person.eventType">Event type</label>
+                <select class="homey-form-select" id="eventType">
+                  <option value="birthday" data-i18n="settings.person.eventTypes.birthday">Birthday</option>
+                  <option value="anniversary" data-i18n="settings.person.eventTypes.anniversary">Wedding anniversary</option>
+                  <option value="memorial" data-i18n="settings.person.eventTypes.memorial">Memorial</option>
+                  <option value="other" data-i18n="settings.person.eventTypes.other">Other</option>
+                </select>
+              </div>
+
+              <label class="homey-form-checkbox">
+                <input class="homey-form-checkbox-input" type="checkbox" id="paused" aria-describedby="paused-hint"/>
+                <span class="homey-form-checkbox-checkmark"></span>
+                <span class="homey-form-checkbox-text" data-i18n="settings.person.paused">Pause messages</span>
+              </label>
+              <p class="bd-field-hint bd-checkbox-hint" id="paused-hint" data-i18n="settings.person.pausedHint"></p>
       
                   <div class="flex-2">
                     <div class="field-2 homey-form-group">
@@ -169,19 +186,21 @@
                 <div class="homey-form-group">
                   <label for="category" class="homey-form-label" data-i18n="settings.person.category"></label>
                   <input id="category" name="category" class="homey-form-input" type="text" data-i18n-placeholder="settings.person.placeholders.category">
-                  <div id="categoryDropdown" class="category-dropdown">
+                  <div id="categoryDropdown" class="category-dropdown" role="listbox">
                     <!-- Categorie-opties en verwijderknoppen worden hier ingeladen -->
                   </div>
                 </div>         
       
                 <div class="homey-form-group">
                       <label class="homey-form-label" for="message" data-i18n="settings.person.message"></label>
-                      <textarea class="homey-form-textarea" id="message" rows="3" data-i18n-placeholder="settings.person.placeholders.message"></textarea>
+                      <textarea class="homey-form-textarea" id="message" rows="3" data-i18n-placeholder="settings.person.placeholders.message" aria-describedby="message-hint"></textarea>
+                      <p class="bd-field-hint" id="message-hint" data-i18n="settings.person.messageHint"></p>
                   </div>
       
                   <div class="homey-form-group">
                     <label class="homey-form-label" for="imageUrl" data-i18n="settings.person.imageUrl"></label>
-                    <input class="homey-form-input" id="imageUrl" type="text" data-i18n-placeholder="settings.person.placeholders.imageUrl"/>
+                    <input class="homey-form-input" id="imageUrl" type="text" inputmode="url" autocapitalize="none" autocomplete="off" data-i18n-placeholder="settings.person.placeholders.imageUrl" aria-describedby="imageUrl-hint"/>
+                    <p class="bd-field-hint" id="imageUrl-hint" data-i18n="settings.person.imageUrlHint"></p>
                 </div>
       
                 <div class="flex" style="margin-bottom: 20px;">
@@ -238,68 +257,147 @@ function scrollToTop() {
   let myHomey;
   let editingIndex = -1;
   let editingPerson = null;
+  let leapDayMode = 'feb28';
+  let homeyTimeZone = null;
+  let language = 'en';
+
+  // ---- Date helpers (copied from lib/dates.js; the settings page runs in the browser) ----
+  const EVENT_TYPES = ['birthday', 'anniversary', 'memorial', 'other'];
+
+  function pad (value) { return String(value).padStart(2, '0'); }
+
+  function isLeapYear (year) {
+    const y = Number(year);
+    return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  }
+
+  function parseDate (value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+    if (!match) return null;
+    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    return { year, month, day };
+  }
+
+  function eventTypeOf (person) {
+    return person && EVENT_TYPES.includes(person.eventType) ? person.eventType : 'birthday';
+  }
+
+  function celebrationMonthDay (person, year) {
+    const birth = parseDate(person && person.dateOfBirth);
+    if (!birth) return null;
+    if (birth.month === 2 && birth.day === 29 && !isLeapYear(year)) {
+      return leapDayMode === 'mar1' ? '03-01' : '02-28';
+    }
+    return pad(birth.month) + '-' + pad(birth.day);
+  }
+
+  function toUtcDays (year, month, day) {
+    return Math.floor(Date.UTC(Number(year), Number(month) - 1, Number(day)) / 86400000);
+  }
+
+  // Today in the Homey time zone when known, otherwise in the browser's time zone
+  function todayParts () {
+    try {
+      const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+      if (homeyTimeZone) options.timeZone = homeyTimeZone;
+      const parts = {};
+      new Intl.DateTimeFormat('en-CA', options).formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+      return { year: Number(parts.year), month: Number(parts.month), day: Number(parts.day) };
+    } catch (error) {
+      const now = new Date();
+      return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+    }
+  }
+
+  // Next occurrence on or after today: { year, month, day, daysUntil, turning } or null
+  function nextOccurrence (person, today) {
+    const birth = parseDate(person && person.dateOfBirth);
+    if (!birth) return null;
+    const todayDays = toUtcDays(today.year, today.month, today.day);
+    for (let offset = 0; offset <= 1; offset++) {
+      const year = today.year + offset;
+      const [month, day] = celebrationMonthDay(person, year).split('-').map(Number);
+      const daysUntil = toUtcDays(year, month, day) - todayDays;
+      if (daysUntil >= 0) {
+        const turning = person.isBaby ? null : year - birth.year;
+        return { year, month, day, daysUntil, turning: turning !== null && turning >= 0 ? turning : null };
+      }
+    }
+    return null;
+  }
+
+  function pluralText (base, count) {
+    let category = 'other';
+    try { category = new Intl.PluralRules(language).select(count); } catch (error) { /* keep other */ }
+    if (!['one', 'two', 'few', 'many', 'other'].includes(category)) category = 'other';
+    return String(myHomey.__(base + '.' + category)).replace('__count__', count);
+  }
+
+  function whenText (daysUntil) {
+    if (daysUntil === 0) return myHomey.__('settings.personList.today');
+    if (daysUntil === 1) return myHomey.__('settings.personList.tomorrow');
+    return pluralText('settings.personList.inDays', daysUntil);
+  }
+
+  // Promise wrapper around Homey.get (callback or promise style)
+  function getSetting (key) {
+    return new Promise(function (resolve) {
+      let done = false;
+      function finish (error, value) {
+        if (done) return;
+        done = true;
+        resolve(error ? null : value);
+      }
+      try {
+        const result = myHomey.get(key, finish);
+        if (result && typeof result.then === 'function') result.then(value => finish(null, value)).catch(finish);
+      } catch (error) { finish(error); }
+    });
+  }
 
   function onHomeyReady (Homey) {
     myHomey = Homey;
-    document.documentElement.lang = Homey.getLanguage ? Homey.getLanguage() : 'en';
-    document.documentElement.dir = document.documentElement.lang === 'ar' ? 'rtl' : 'ltr';
+    language = Homey.getLanguage ? Homey.getLanguage() : 'en';
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function(element) {
       element.placeholder = Homey.__(element.getAttribute('data-i18n-placeholder'));
     });
-    myHomey.ready();
 
-    loadPersons();
-  }
-
-  function loadPersons () {
-    myHomey.get("persons", function(err, data) {
-      if (!err && data) {
-        persons = data;
-        sortBirthdays();
-        renderPersons();
+    Promise.all([getSetting('persons'), getSetting('leapDayMode'), getSetting('timeZone')]).then(function (values) {
+      persons = Array.isArray(values[0]) ? values[0] : [];
+      leapDayMode = values[1] === 'mar1' ? 'mar1' : 'feb28';
+      if (typeof values[2] === 'string' && values[2]) {
+        try { new Intl.DateTimeFormat('en', { timeZone: values[2] }); homeyTimeZone = values[2]; } catch (error) { homeyTimeZone = null; }
       }
+      sortBirthdays();
+      renderPersons();
+      loadCategories();
+    }).finally(function () {
+      myHomey.ready();
     });
   }
 
-  function sortBirthdays() {
-  const today = new Date();
-  const currentYear = today.getFullYear();
-  const currentDayOfYear = getDayOfYear(today);
+  function loadPersons () {
+    getSetting('persons').then(function (data) {
+      persons = Array.isArray(data) ? data : [];
+      sortBirthdays();
+      renderPersons();
+    });
+  }
 
-  persons.sort((a, b) => {
-    // Creëer een datum voor dit jaar voor beide verjaardagen
-    const dateA = new Date(a.dateOfBirth);
-    dateA.setFullYear(currentYear);
-    const dayOfYearA = getDayOfYear(dateA);
+  // Soonest next occurrence first (today first); persons without a valid date last
+  function sortBirthdays () {
+    const today = todayParts();
+    const key = person => {
+      const next = nextOccurrence(person, today);
+      return next ? next.daysUntil : Infinity;
+    };
+    persons.sort((a, b) => key(a) - key(b) || String(a.name || '').localeCompare(String(b.name || '')));
+  }
 
-    const dateB = new Date(b.dateOfBirth);
-    dateB.setFullYear(currentYear);
-    const dayOfYearB = getDayOfYear(dateB);
-
-    // Bepaal of de verjaardag al geweest is door te kijken of de dag van het jaar groter is dan vandaag
-    const isPastA = dayOfYearA < currentDayOfYear;
-    const isPastB = dayOfYearB < currentDayOfYear;
-
-    if (isPastA !== isPastB) {
-      // Als een van de twee verjaardagen al geweest is, dan sorteren we die naar beneden
-      return isPastA ? 1 : -1;
-    }
-
-    // Als beide verjaardagen in het verleden of de toekomst zijn, sorteer dan op dag van het jaar
-    return dayOfYearA - dayOfYearB;
-  });
-}
-
-// Helper functie om de dag van het jaar te krijgen
-function getDayOfYear(date) {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const diff = date - start;
-  const oneDay = 1000 * 60 * 60 * 24;
-  return Math.floor(diff / oneDay);
-}
-
-
-  const tableBodyElement = document.querySelector("#person-table tbody");
+  const personTableElement = document.querySelector("#person-table");
   const personsListElement = document.querySelector("div#person-list");
   const createOrEditFormElement = document.querySelector("div#create-or-edit-form");
   const addPersonButtonElement = document.querySelector("#add-person-button");
@@ -308,30 +406,56 @@ function getDayOfYear(date) {
   const personSearchElement = document.querySelector("#person-search");
   const personCategoryFilterElement = document.querySelector("#person-category-filter");
 
-
   addPersonButtonElement.addEventListener("click", showCreateOrEdit);
   saveButtonElement.addEventListener("click", addOrUpdateBirthday);
   cancelButtonElement.addEventListener("click", cancelCreateOrEdit);
   personSearchElement.addEventListener("input", renderPersons);
   personCategoryFilterElement.addEventListener("change", renderPersons);
 
-  function renderPersonRow (person, tableBody) {
-    console.log("creating row");
+  function badge (className, text) {
+    const span = document.createElement("span");
+    span.className = "bd-badge " + className;
+    span.textContent = text;
+    return span;
+  }
+
+  function renderPersonRow (entry, tableBody) {
+    const person = entry.person;
+    const next = entry.next;
     const row = document.createElement("tr");
+    row.className = "bd-person-row";
 
     const nameCell = document.createElement("td");
-    nameCell.textContent = person.name;
+    const nameText = document.createElement("span");
+    nameText.className = "bd-person-name";
+    nameText.textContent = person.name;
+    nameCell.appendChild(nameText);
+    const type = eventTypeOf(person);
+    if (type !== 'birthday' || person.paused === true) {
+      const badges = document.createElement("span");
+      badges.className = "bd-badges";
+      if (type !== 'birthday') badges.appendChild(badge("bd-badge-type", myHomey.__("settings.personList.types." + type)));
+      if (person.paused === true) badges.appendChild(badge("bd-badge-paused", myHomey.__("settings.personList.paused")));
+      nameCell.appendChild(badges);
+    }
     row.appendChild(nameCell);
 
     const dateOfBirthCell = document.createElement("td");
-    const dateParts = person.dateOfBirth.split("-");
-    const formattedDate = `${dateParts[2]}-${dateParts[1]}`;
-    dateOfBirthCell.textContent = formattedDate;
+    const dateParts = String(person.dateOfBirth || '').split("-");
+    const dateText = document.createElement("span");
+    dateText.className = "bd-date";
+    dateText.textContent = dateParts.length === 3 ? `${dateParts[2]}-${dateParts[1]}` : '';
+    dateOfBirthCell.appendChild(dateText);
+    if (next) {
+      const when = document.createElement("span");
+      when.className = "bd-when" + (next.daysUntil === 0 ? " bd-when-today" : "");
+      when.textContent = whenText(next.daysUntil);
+      dateOfBirthCell.appendChild(when);
+    }
     row.appendChild(dateOfBirthCell);
 
     const ageCell = document.createElement("td");
-    const age = getPersonAge(person);
-    ageCell.textContent = (age === 'N/A') ? age : age + 1; 
+    ageCell.textContent = next && next.turning !== null ? next.turning : 'N/A';
     row.appendChild(ageCell);
 
     const categoryCell = document.createElement("td");
@@ -339,66 +463,56 @@ function getDayOfYear(date) {
     row.appendChild(categoryCell);
 
     const messageCell = document.createElement("td");
-    messageCell.textContent = person.message;
+    messageCell.textContent = person.message || "";
     row.appendChild(messageCell);
 
     tableBody.appendChild(row);
 
     const actionRow = document.createElement("tr");
-
+    actionRow.className = "bd-action-row";
     const actionsCell = document.createElement("td");
-
     actionsCell.colSpan = 5;
     actionsCell.style.textAlign = "center";
-    actionsCell.style.borderBottom = "solid 1px #eee";
 
     const editButton = document.createElement("button");
+    editButton.type = "button";
     editButton.classList.add("homey-button-secondary-shadow");
     editButton.textContent = myHomey.__("settings.personList.edit");
     editButton.addEventListener("click", () => editPerson(person));
     actionsCell.appendChild(editButton);
 
     const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
     deleteButton.classList.add("homey-button-danger-shadow");
     deleteButton.textContent = myHomey.__("settings.personList.delete");
     deleteButton.addEventListener("click", () => deletePerson(person.id));
     actionsCell.appendChild(deleteButton);
 
     actionRow.appendChild(actionsCell);
-
     tableBody.appendChild(actionRow);
   }
 
+  function renderSection (titleKey, entries) {
+    if (!entries.length) return;
+    const head = document.createElement("tbody");
+    head.className = "bd-section-head";
+    const headRow = document.createElement("tr");
+    const headCell = document.createElement("th");
+    headCell.colSpan = 5;
+    headCell.scope = "colgroup";
+    headCell.textContent = myHomey.__(titleKey);
+    headRow.appendChild(headCell);
+    head.appendChild(headRow);
+    personTableElement.appendChild(head);
 
-  function getPersonAge(person) {
-    const today = new Date();
-    const birthDate = new Date(person.dateOfBirth);
-
-    // Retourneer 'N/A' voor baby's
-    if (person.isBaby) {
-        return 'N/A';
-    }
-
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDifference = today.getMonth() - birthDate.getMonth();
-    const dayDifference = today.getDate() - birthDate.getDate();
-
-    // Als de verjaardag dit jaar nog moet komen of vandaag is, trek dan 1 jaar af
-    if (monthDifference < 0 || (monthDifference === 0 && dayDifference <= 0)) {
-        age--;
-    }
-
-    return age;
-}
-
-
+    const body = document.createElement("tbody");
+    entries.forEach(entry => renderPersonRow(entry, body));
+    personTableElement.appendChild(body);
+  }
 
   // Function to render the list of persons
   function renderPersons () {
-    console.log("Rendering persons", { persons });
-    console.log(tableBodyElement);
-    tableBodyElement.innerHTML = "";
-    console.log(tableBodyElement);
+    personTableElement.querySelectorAll("tbody").forEach(tbody => tbody.remove());
     const selectedCategory = personCategoryFilterElement.value;
     const categories = Array.from(new Set(persons.map(person => String(person.category || '').trim()).filter(Boolean))).sort((a,b) => a.localeCompare(b));
     personCategoryFilterElement.innerHTML = '';
@@ -414,17 +528,22 @@ function getDayOfYear(date) {
     });
     personCategoryFilterElement.value = categories.includes(selectedCategory) ? selectedCategory : '';
     const query = personSearchElement.value.trim().toLocaleLowerCase();
-    persons.filter(person => {
-      const categoryMatches = !personCategoryFilterElement.value || person.category === personCategoryFilterElement.value;
+    const today = todayParts();
+
+    const entries = persons.filter(person => {
+      const categoryMatches = !personCategoryFilterElement.value || String(person.category || '').trim() === personCategoryFilterElement.value;
       const haystack = [person.name, person.category, person.message, person.mobile, person.mobile2].join(' ').toLocaleLowerCase();
       return categoryMatches && (!query || haystack.includes(query));
-    }).forEach(person => {
-      console.log(person);
-      renderPersonRow(person, tableBodyElement);
-    });
+    }).map(person => ({ person, next: nextOccurrence(person, today) }))
+      .sort((a, b) => (a.next ? a.next.daysUntil : Infinity) - (b.next ? b.next.daysUntil : Infinity)
+        || String(a.person.name || '').localeCompare(String(b.person.name || '')));
+
+    const thisMonth = entries.filter(e => e.next && e.next.year === today.year && e.next.month === today.month);
+    const later = entries.filter(e => !thisMonth.includes(e));
+    renderSection("settings.personList.thisMonth", thisMonth);
+    renderSection("settings.personList.later", later);
   }
 
-  // Function to edit a person (placeholder function for now)
   function editPerson (person) {
     editingIndex = persons.findIndex(p => p.id === person.id);
 
@@ -432,28 +551,13 @@ function getDayOfYear(date) {
     personsListElement.classList.add("hidden");
     addPersonButtonElement.classList.add("hidden");
 
-    console.log(`Edit person with ID ${person.id}`);
-
-    document.getElementById("name").value = person.name;
-    document.getElementById("dateOfBirth").value = person.dateOfBirth;
-    document.getElementById("mobile").value = person.mobile;
-    document.getElementById("mobile2").value = person.mobile2;
-    document.getElementById("message").value = person.message;
-    document.getElementById("category").value = person.category;
-    document.getElementById("imageUrl").value = person.imageUrl;
-    document.getElementById("baby").checked = person.isBaby;
-
+    fillCreateOrEditForm(person);
     editingPerson = person;
   }
 
-  // Function to delete a person (placeholder function for now)
   function deletePerson (personId) {
-    console.log(`Delete person with ID ${personId}`);
-
     persons = persons.filter(person => person.id !== personId);
-
     save();
-
     renderPersons();
   }
 
@@ -488,6 +592,7 @@ function getDayOfYear(date) {
   function addOrUpdateBirthday (event) {
     event?.preventDefault();
 
+    const eventType = document.getElementById("eventType").value;
     const person = {
       ...(editingPerson || {}),
       id: editingPerson?.id || guid(),
@@ -497,9 +602,12 @@ function getDayOfYear(date) {
       mobile2: document.getElementById("mobile2").value || "",
       message: document.getElementById("message").value ?? "",
       category: document.getElementById("category").value ?? "",
-      imageUrl: document.getElementById("imageUrl").value || "https://raw.githubusercontent.com/LRvdLinden/Homey_Brands/main/Birthdays/birthday_card.png",
-      isBaby: document.getElementById("baby").checked
-};
+      // Issue #20: an empty card image field stays empty (no card image is sent)
+      imageUrl: document.getElementById("imageUrl").value.trim(),
+      isBaby: document.getElementById("baby").checked,
+      eventType: EVENT_TYPES.includes(eventType) ? eventType : 'birthday',
+      paused: document.getElementById("paused").checked
+    };
 
     if (!isValid(person)) {
       myHomey.alert(myHomey.__("messages.validation_error"));
@@ -518,28 +626,27 @@ function getDayOfYear(date) {
     }
   }
 
-  function fillCreateOrEditForm ({ name, dateOfBirth, mobile, mobile2, message, category, imageUrl, isBaby }) {
-  document.getElementById("name").value = name ?? "";
-  document.getElementById("dateOfBirth").value = dateOfBirth ?? "";
-  document.getElementById("mobile").value = mobile ?? "";
-  document.getElementById("mobile2").value = mobile2 ?? "";
-  document.getElementById("message").value = message ?? "";
-  document.getElementById("category").value = category ?? "";
-  document.getElementById("imageUrl").value || "https://raw.githubusercontent.com/LRvdLinden/Homey_Brands/main/Birthdays/birthday_card.png";
-
-}
+  function fillCreateOrEditForm ({ name, dateOfBirth, mobile, mobile2, message, category, imageUrl, isBaby, eventType, paused }) {
+    document.getElementById("name").value = name ?? "";
+    document.getElementById("dateOfBirth").value = dateOfBirth ?? "";
+    document.getElementById("mobile").value = mobile ?? "";
+    document.getElementById("mobile2").value = mobile2 ?? "";
+    document.getElementById("message").value = message ?? "";
+    document.getElementById("category").value = category ?? "";
+    document.getElementById("imageUrl").value = imageUrl ?? "";
+    document.getElementById("baby").checked = isBaby === true;
+    document.getElementById("eventType").value = EVENT_TYPES.includes(eventType) ? eventType : 'birthday';
+    document.getElementById("paused").checked = paused === true;
+  }
 
   function editBirthday (index) {
     const selectedPerson = persons[index];
-
     fillCreateOrEditForm(selectedPerson);
-
     editingIndex = index;
   }
 
   function clearFields () {
     fillCreateOrEditForm({});
-
     editingIndex = -1;
     editingPerson = null;
   }
@@ -548,7 +655,6 @@ function getDayOfYear(date) {
     function s4 () {
       return Math.floor((1 + Math.random()) * 0x10000).toString(16).substring(1);
     }
-
     return s4() + s4() + "-" + s4() + "-" + s4() + "-" + s4() + "-" + s4() + s4() + s4();
   }
 
@@ -564,117 +670,106 @@ function getDayOfYear(date) {
     });
   }
 
-document.addEventListener("DOMContentLoaded", function() {
-    loadCategories();
-    //initializeCategoryEvents();
-});
+// ---- Category dropdown (issue #15) ----
+function getCategories() {
+    try { return JSON.parse(localStorage.getItem('categories')) || []; } catch (error) { return []; }
+}
 
-// Functie om categorieën te laden in de dropdown
+// Saved categories plus the categories already used by persons
 function loadCategories() {
-    let categories = JSON.parse(localStorage.getItem('categories')) || [];
-    let dropdown = document.getElementById('categoryDropdown');
+    const stored = getCategories();
+    const used = persons.map(p => String(p.category || '').trim()).filter(Boolean);
+    const all = Array.from(new Set(stored.concat(used))).sort((a, b) => a.localeCompare(b));
+    const dropdown = document.getElementById('categoryDropdown');
     dropdown.innerHTML = '';
 
-    categories.forEach(function(category) {
-        let div = document.createElement('div');
-        div.classList.add('category-item');
+    all.forEach(function(category) {
+        const item = document.createElement('div');
+        item.classList.add('category-item');
+        item.setAttribute('role', 'option');
+        item.dataset.value = category;
 
-        let textSpan = document.createElement('span');
+        const textSpan = document.createElement('span');
         textSpan.classList.add('category-text');
         textSpan.textContent = category;
-        div.appendChild(textSpan);
+        item.appendChild(textSpan);
 
-
-        let deleteBtn = document.createElement('button');
-        deleteBtn.innerHTML = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="none" viewBox="0 0 24 24" stroke="rgb(231, 50, 50)" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-    </svg>
-`;
-        deleteBtn.classList.add('delete-btn');
-        deleteBtn.onclick = function(event) {
-            event.stopPropagation(); // Voorkom dat het klik-event verder gaat naar de div
-            deleteCategory(category);
-        };
-        div.appendChild(deleteBtn);
-
-        dropdown.appendChild(div);
-    });
-    initializeCategorySelection();
-}
-
-
-function initializeCategorySelection() {
-    let categoryDivs = document.querySelectorAll('#categoryDropdown .category-item');
-    categoryDivs.forEach(function(div) {
-        div.addEventListener('click', function(event) {
-            if (!event.target.matches('.delete-btn, .delete-btn *')) {
-                let categoryText = this.querySelector('span').textContent.trim();
-                document.getElementById('category').value = categoryText;
-                document.getElementById('categoryDropdown').style.display = 'none';
-            }
-        });
-    });
-}
-
-
-document.getElementById('category').addEventListener('input', function() {
-    let dropdown = document.getElementById('categoryDropdown');
-    let value = this.value;
-
-    // Toon de dropdown en filter de opties
-    dropdown.style.display = 'block';
-    let divs = dropdown.querySelectorAll('div');
-    divs.forEach(div => {
-        if (div.textContent.toLowerCase().includes(value.toLowerCase())) {
-            div.style.display = 'block';
-        } else {
-            div.style.display = 'none';
+        if (stored.includes(category)) {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.classList.add('delete-btn');
+            deleteBtn.setAttribute('aria-label', myHomey ? myHomey.__('settings.personList.delete') + ': ' + category : category);
+            deleteBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>';
+            // keep focus in the input so the dropdown does not close before the click lands
+            deleteBtn.addEventListener('mousedown', e => e.preventDefault());
+            deleteBtn.addEventListener('click', function(event) {
+                event.stopPropagation();
+                deleteCategory(category);
+                showDropdown();
+            });
+            item.appendChild(deleteBtn);
         }
+
+        item.addEventListener('mousedown', e => e.preventDefault());
+        item.addEventListener('click', function(event) {
+            if (event.target.closest('.delete-btn')) return;
+            document.getElementById('category').value = category;
+            hideDropdown();
+        });
+        dropdown.appendChild(item);
     });
-});
+    filterDropdown();
+}
 
-document.getElementById('category').addEventListener('focus', function() {
-    document.getElementById('categoryDropdown').style.display = 'block';
-});
+function filterDropdown() {
+    const value = document.getElementById('category').value.toLowerCase();
+    document.querySelectorAll('#categoryDropdown .category-item').forEach(item => {
+        item.hidden = !!value && !item.dataset.value.toLowerCase().includes(value);
+    });
+}
 
+function showDropdown() {
+    const dropdown = document.getElementById('categoryDropdown');
+    filterDropdown();
+    const anyVisible = dropdown.querySelector('.category-item:not([hidden])');
+    dropdown.style.display = anyVisible ? 'block' : 'none';
+}
+
+function hideDropdown() {
+    document.getElementById('categoryDropdown').style.display = 'none';
+}
+
+document.getElementById('category').addEventListener('input', showDropdown);
+document.getElementById('category').addEventListener('focus', showDropdown);
 document.getElementById('category').addEventListener('blur', function() {
-    setTimeout(() => { // Vertraging om klik op delete te vangen
-        document.getElementById('categoryDropdown').style.display = 'none';
-    }, 200);
+    setTimeout(hideDropdown, 150);
+});
+document.getElementById('category').addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') hideDropdown();
 });
 
-// Voeg nieuwe categorie toe
+// Add a new category
 document.getElementById('category').addEventListener('change', function() {
-    let value = this.value.trim();
+    const value = this.value.trim();
     if (value && !getCategories().includes(value)) {
         addCategory(value);
     }
 });
 
-function getCategories() {
-    return JSON.parse(localStorage.getItem('categories')) || [];
-}
-
-
-
 function addCategory(category) {
-    let categories = getCategories();
+    const categories = getCategories();
     categories.push(category);
     localStorage.setItem('categories', JSON.stringify(categories));
     loadCategories();
 }
 
 function deleteCategory(category) {
-    let categories = getCategories();
-    categories = categories.filter(c => c !== category);
+    const categories = getCategories().filter(c => c !== category);
     localStorage.setItem('categories', JSON.stringify(categories));
     loadCategories();
 }
 
-// Laad categorieën bij het laden van de pagina
 loadCategories();
-
 
 </script>
 

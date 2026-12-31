@@ -1,17 +1,3 @@
-Fødselsdager for Homey
+Glem aldri mer en bursdag, bryllupsdag eller minnedag. Samle alt i én liste: legg inn personer selv, importer en CSV-fil eller abonner på en iCal-kalender som Google Kalender. På et tidspunkt du velger, minner Homey deg på selve dagen og, om du vil, noen dager i forveien, så du rekker å kjøpe en gave.
 
-Administrer fødselsdager og motta pålitelige påminnelser i Homey. Du kan også bruke apper som WhatsApp for Homey til å sende en personlig gratulasjon direkte til den som har bursdag.
-
-Funksjoner:
-- Legg til, rediger, søk og filtrer fødselsdager etter kategori.
-- Bruk fødselsdagsdetaljer, alder, kategori og bilder i Flow-tokens.
-- Utløs Flows for dagens og kommende fødselsdager.
-- Abonner på iCal-kalendere på nettet, inkludert delte Google-kalendere.
-- Importer lokale .ics-kalenderfiler.
-- Bruker tidssonen som er konfigurert på brukerens Homey.
-
-Bruk:
-Installer appen, åpne appinnstillingene og legg til fødselsdager manuelt eller importer dem via CSV, en iCal-abonnementsadresse eller en .ics-fil. Eksisterende lister og Flows støttes fortsatt.
-
-Støttede språk:
-Engelsk, nederlandsk, tysk, fransk, italiensk, svensk, norsk, spansk, dansk, russisk, polsk, koreansk og arabisk.
+Vil du gratulere noen personlig? Send en melding via apper som WhatsApp for Homey, der fornavn og alder fylles inn automatisk, gjerne med et gratulasjonskort som bilde. Widgets på dashbordet viser hvem som har bursdag i dag, denne måneden og snart, og også de som har bursdag 29. februar blir husket.

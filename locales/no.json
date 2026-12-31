@@ -11,7 +11,7 @@
       "dateOfBirth": "Fødselsdato",
       "category": "Kategori",
       "babyCheckbox": "Ignorer fødselsår",
-      "imageUrl": "Birthday card image URL",
+      "imageUrl": "Bilde-URL for bursdagskort",
       "add": "Legg til person",
       "save": "Lagre",
       "cancel": "Avbryt",
@@ -21,7 +21,18 @@
         "category": "Velg eller skriv inn en kategori",
         "message": "f.eks. Gratulerer med dagen Per 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Type hendelse",
+      "eventTypes": {
+        "birthday": "Bursdag",
+        "anniversary": "Bryllupsdag",
+        "memorial": "Minnedag",
+        "other": "Annet"
+      },
+      "paused": "Sett meldinger på pause",
+      "pausedHint": "Så lenge pausen varer, startes ingen Flows eller varsler for denne personen.",
+      "imageUrlHint": "La feltet stå tomt for ikke å sende noe kortbilde.",
+      "messageHint": "Plassholdere: {name} {firstname} {age} {category} {days}. Eksempel: «Gratulerer med dagen, {firstname}, {age} år!»"
     },
     "personList": {
       "title": "Personer",
@@ -34,7 +45,24 @@
       "delete": "Slett",
       "searchPlaceholder": "Søk etter navn, kategori eller kontaktinformasjon",
       "allCategories": "Alle kategorier",
-      "age": "Alder"
+      "age": "Alder",
+      "thisMonth": "Denne måneden",
+      "later": "Senere",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "inDays": {
+        "one": "om 1 dag",
+        "two": "om __count__ dager",
+        "few": "om __count__ dager",
+        "many": "om __count__ dager",
+        "other": "om __count__ dager"
+      },
+      "paused": "På pause",
+      "types": {
+        "anniversary": "Bryllupsdag",
+        "memorial": "Minnedag",
+        "other": "Annet"
+      }
     },
     "import_btn": "Importer CSV",
     "export_btn": "Eksporter CSV",
@@ -55,7 +83,8 @@
       "back": "Tilbake",
       "add": "Legg til",
       "comingSoon": "Kommer snart",
-      "loadError": "Feil ved lagring av data!"
+      "loadError": "Feil ved lagring av data!",
+      "options": "Alternativer"
     },
     "ical": {
       "title": "iCal-kalendere",
@@ -88,6 +117,29 @@
       "apiUnavailable": "iCal-tilkoblingen er ikke tilgjengelig. Start eller installer appen på nytt.",
       "syncFailed": "Synkronisering mislyktes for __count__ kalender(e). Se feilen under kalenderen.",
       "noEvents": "Ingen støttede kalenderoppføringer ble funnet."
+    },
+    "options": {
+      "title": "Alternativer",
+      "notifications": "Varsler",
+      "notifyEnabled": "Send meg et Homey-varsel på dagen",
+      "notifyTime": "Tidspunkt for varselet",
+      "notifyDaysBefore": "Minn meg også på i forkant",
+      "off": "Av",
+      "daysBefore": {
+        "one": "1 dag før",
+        "two": "__count__ dager før",
+        "few": "__count__ dager før",
+        "many": "__count__ dager før",
+        "other": "__count__ dager før"
+      },
+      "notifyInfo": "Homey legger selv disse varslene i tidslinjen din, så du trenger ingen Flows.",
+      "leapDay": "29. februar",
+      "leapDayLabel": "I år som ikke er skuddår, feire den",
+      "feb28": "28. februar",
+      "mar1": "1. mars",
+      "leapDayInfo": "For personer som er født 29. februar.",
+      "saved": "Lagret",
+      "saveError": "Kunne ikke lagre innstillingen:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
   },
   "menu": {
     "title": "Bursdager"
+  },
+  "more_apps": {
+    "section": "Oppdag",
+    "title": "Flere apper fra utvikleren",
+    "subtitle": "Apper for iPhone, iPad, Apple TV og Homey",
+    "action": "Vis",
+    "aria": "Se flere apper fra utvikleren på utviklerens nettsted"
   }
 }

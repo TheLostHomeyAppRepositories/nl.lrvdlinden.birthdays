@@ -1,0 +1,87 @@
+{
+  "id": "is-milestone-age",
+  "title": {
+    "en": "Age is a milestone",
+    "nl": "Leeftijd is een kroonjaar",
+    "de": "Alter ist ein runder Geburtstag",
+    "fr": "L’âge est un âge rond",
+    "it": "L’età è un compleanno tondo",
+    "sv": "Åldern är jämn",
+    "no": "Alderen er et rundt år",
+    "es": "La edad es redonda",
+    "da": "Alderen er en rund fødselsdag",
+    "ru": "Возраст юбилейный",
+    "pl": "Wiek jest okrągły",
+    "ko": "기념할 만한 나이입니다",
+    "ar": "العمر سن مميز"
+  },
+  "titleFormatted": {
+    "en": "[[age]] !{{is|is not}} a milestone age",
+    "nl": "[[age]] !{{is|is geen}} kroonjaar",
+    "de": "[[age]] !{{ist|ist kein}} runder Geburtstag",
+    "fr": "[[age]] !{{est|n’est pas}} un âge rond",
+    "it": "[[age]] !{{è|non è}} un compleanno tondo",
+    "sv": "[[age]] !{{är|är inte}} en jämn ålder",
+    "no": "[[age]] !{{er|er ikke}} et rundt år",
+    "es": "[[age]] !{{es|no es}} una edad redonda",
+    "da": "[[age]] !{{er|er ikke}} en rund fødselsdag",
+    "ru": "[[age]] !{{—|— не}} юбилейный возраст",
+    "pl": "[[age]] !{{to|to nie}} okrągły wiek",
+    "ko": "[[age]]세는 기념 나이가 !{{맞습니다|아닙니다}}",
+    "ar": "[[age]] !{{هو|ليس}} سنًا مميزًا"
+  },
+  "hint": {
+    "en": "Milestones: 1, 18, 21 and every multiple of 5 from 10 (10, 15, 20, 25 …). Drop the Age tag in the field.",
+    "nl": "Kroonjaren: 1, 18, 21 en elk veelvoud van 5 vanaf 10 (10, 15, 20, 25 …). Sleep de tag Leeftijd in het veld.",
+    "de": "Runde Geburtstage: 1, 18, 21 und jedes Vielfache von 5 ab 10 (10, 15, 20, 25 …). Ziehe das Tag Alter in das Feld.",
+    "fr": "Âges ronds : 1, 18, 21 et chaque multiple de 5 à partir de 10 (10, 15, 20, 25 …). Glissez la balise Âge dans le champ.",
+    "it": "Compleanni tondi: 1, 18, 21 e ogni multiplo di 5 da 10 (10, 15, 20, 25 …). Trascina il tag Età nel campo.",
+    "sv": "Jämna åldrar: 1, 18, 21 och varje multipel av 5 från 10 (10, 15, 20, 25 …). Dra taggen Ålder till fältet.",
+    "no": "Runde år: 1, 18, 21 og hvert multiplum av 5 fra 10 (10, 15, 20, 25 …). Dra taggen Alder inn i feltet.",
+    "es": "Edades redondas: 1, 18, 21 y cada múltiplo de 5 desde 10 (10, 15, 20, 25 …). Arrastra la etiqueta Edad al campo.",
+    "da": "Runde fødselsdage: 1, 18, 21 og hvert multiplum af 5 fra 10 (10, 15, 20, 25 …). Træk tagget Alder ind i feltet.",
+    "ru": "Юбилеи: 1, 18, 21 и каждое число, кратное 5, начиная с 10 (10, 15, 20, 25 …). Перетащите тег Возраст в поле.",
+    "pl": "Okrągłe lata: 1, 18, 21 i każda wielokrotność 5 od 10 (10, 15, 20, 25 …). Przeciągnij tag Wiek do pola.",
+    "ko": "기념 나이: 1, 18, 21 및 10부터 5의 배수(10, 15, 20, 25 …). 나이 태그를 필드에 넣으세요.",
+    "ar": "الأعمار المميزة: 1 و18 و21 وكل مضاعف للعدد 5 بدءًا من 10 (10، 15، 20، 25 …). اسحب وسم العمر إلى الحقل."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "age",
+      "min": 0,
+      "max": 150,
+      "step": 1,
+      "title": {
+        "en": "Age",
+        "nl": "Leeftijd",
+        "de": "Alter",
+        "fr": "Âge",
+        "it": "Età",
+        "sv": "Ålder",
+        "no": "Alder",
+        "es": "Edad",
+        "da": "Alder",
+        "ru": "Возраст",
+        "pl": "Wiek",
+        "ko": "나이",
+        "ar": "العمر"
+      },
+      "placeholder": {
+        "en": "50",
+        "nl": "50",
+        "de": "50",
+        "fr": "50",
+        "it": "50",
+        "sv": "50",
+        "no": "50",
+        "es": "50",
+        "da": "50",
+        "ru": "50",
+        "pl": "50",
+        "ko": "50",
+        "ar": "50"
+      }
+    }
+  ]
+}

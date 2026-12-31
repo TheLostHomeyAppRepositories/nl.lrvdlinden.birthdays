@@ -14,7 +14,7 @@
       "dateOfBirth": "Fødselsdato",
       "category": "Kategori",
       "babyCheckbox": "Ignorer fødselsåret",
-      "imageUrl": "Birthday card image URL",
+      "imageUrl": "Billed-URL til fødselsdagskort",
       "add": "Tilføj person",
       "save": "Gem",
       "cancel": "Annuller",
@@ -24,7 +24,18 @@
         "category": "Vælg eller indtast en kategori",
         "message": "f.eks. Tillykke med fødselsdagen Lise 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Type begivenhed",
+      "eventTypes": {
+        "birthday": "Fødselsdag",
+        "anniversary": "Bryllupsdag",
+        "memorial": "Mindedag",
+        "other": "Andet"
+      },
+      "paused": "Sæt beskeder på pause",
+      "pausedHint": "Så længe pausen varer, startes der ingen Flows eller notifikationer for denne person.",
+      "imageUrlHint": "Lad feltet være tomt for ikke at sende et kortbillede.",
+      "messageHint": "Pladsholdere: {name} {firstname} {age} {category} {days}. Eksempel: »Tillykke med fødselsdagen {firstname}, {age} år!«"
     },
     "personList": {
       "title": "Personer",
@@ -37,7 +48,24 @@
       "delete": "Slet",
       "searchPlaceholder": "Søg efter navn, kategori eller kontaktoplysninger",
       "allCategories": "Alle kategorier",
-      "age": "Alder"
+      "age": "Alder",
+      "thisMonth": "Denne måned",
+      "later": "Senere",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "inDays": {
+        "one": "om 1 dag",
+        "two": "om __count__ dage",
+        "few": "om __count__ dage",
+        "many": "om __count__ dage",
+        "other": "om __count__ dage"
+      },
+      "paused": "På pause",
+      "types": {
+        "anniversary": "Bryllupsdag",
+        "memorial": "Mindedag",
+        "other": "Andet"
+      }
     },
     "import_btn": "Importer CSV",
     "export_btn": "Eksporter CSV",
@@ -58,7 +86,8 @@
       "back": "Tilbage",
       "add": "Tilføj",
       "comingSoon": "Kommer snart",
-      "loadError": "Fejl ved lagring af data!"
+      "loadError": "Fejl ved lagring af data!",
+      "options": "Valgmuligheder"
     },
     "ical": {
       "title": "iCal-kalendere",
@@ -91,6 +120,29 @@
       "apiUnavailable": "iCal-forbindelsen er ikke tilgængelig. Genstart eller geninstaller appen.",
       "syncFailed": "Synkronisering mislykkedes for __count__ kalender(e). Se fejlen under kalenderen.",
       "noEvents": "Der blev ikke fundet understøttede kalenderposter."
+    },
+    "options": {
+      "title": "Valgmuligheder",
+      "notifications": "Notifikationer",
+      "notifyEnabled": "Send mig en Homey-notifikation på dagen",
+      "notifyTime": "Tidspunkt for notifikationen",
+      "notifyDaysBefore": "Mind mig også om det på forhånd",
+      "off": "Fra",
+      "daysBefore": {
+        "one": "1 dag før",
+        "two": "__count__ dage før",
+        "few": "__count__ dage før",
+        "many": "__count__ dage før",
+        "other": "__count__ dage før"
+      },
+      "notifyInfo": "Homey lægger selv disse notifikationer i din tidslinje, så du behøver ingen Flows.",
+      "leapDay": "29. februar",
+      "leapDayLabel": "I år, der ikke er skudår, fejres dagen den",
+      "feb28": "28. februar",
+      "mar1": "1. marts",
+      "leapDayInfo": "For personer, der er født den 29. februar.",
+      "saved": "Gemt",
+      "saveError": "Indstillingen kunne ikke gemmes:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
     "no_export": "Ingen fødselsdage at eksportere.",
     "clear_confirm": "Er du sikker på, at du vil slette alle fødselsdage? Dette kan ikke fortrydes.",
     "clear_success": "Alle fødselsdage er blevet slettet."
+  },
+  "more_apps": {
+    "section": "Opdag",
+    "title": "Flere apps fra udvikleren",
+    "subtitle": "Apps til iPhone, iPad, Apple TV og Homey",
+    "action": "Vis",
+    "aria": "Se flere apps fra udvikleren på udviklerens websted"
   }
 }

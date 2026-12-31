@@ -1,7 +1,7 @@
 {
   "id": "nl.lrvdlinden.birthdays",
-  "version": "2.1.6",
-  "compatibility": ">=12.1.0",
+  "version": "2.1.7",
+  "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
@@ -257,9 +257,9 @@
     }
   },
   "bugs": {
-    "url": "https://github.com/LRvdLinden/nl.lrvdlinden.birthdays/issues"
+    "url": "https://community.homey.app/t/app-pro-birthdays-for-homey/93178"
   },
-  "homepage": "https://homey.app/nl-nl/apps/author/5d4da77a2c836a50f6936070/page/0/",
+  "homepage": "https://lrvdlinden.app",
   "support": "https://community.homey.app/t/app-pro-birthdays-for-homey/93178",
   "homeyCommunityTopicId": 93178,
   "api": {

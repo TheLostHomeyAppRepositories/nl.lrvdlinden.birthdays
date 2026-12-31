@@ -11,7 +11,7 @@
       "dateOfBirth": "Data urodzenia",
       "category": "Kategoria",
       "babyCheckbox": "Ignorer fødselsåret",
-      "imageUrl": "Birthday card image URL",
+      "imageUrl": "URL obrazu kartki urodzinowej",
       "add": "Dodaj osobę",
       "save": "Zapisz",
       "cancel": "Anuluj",
@@ -21,7 +21,18 @@
         "category": "Wybierz lub wpisz kategorię",
         "message": "np. Wszystkiego najlepszego Jan 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Rodzaj wydarzenia",
+      "eventTypes": {
+        "birthday": "Urodziny",
+        "anniversary": "Rocznica ślubu",
+        "memorial": "Dzień pamięci",
+        "other": "Inne"
+      },
+      "paused": "Wstrzymaj wiadomości",
+      "pausedHint": "Dopóki wiadomości są wstrzymane, dla tej osoby nie są uruchamiane żadne Flows ani powiadomienia.",
+      "imageUrlHint": "Pozostaw puste, aby nie wysyłać obrazu kartki.",
+      "messageHint": "Symbole zastępcze: {name} {firstname} {age} {category} {days}. Przykład: „Wszystkiego najlepszego, {firstname}! Już {age} lat!”"
     },
     "personList": {
       "title": "Osoby",
@@ -34,7 +45,24 @@
       "delete": "Usuń",
       "searchPlaceholder": "Szukaj według nazwy, kategorii lub kontaktu",
       "allCategories": "Wszystkie kategorie",
-      "age": "Wiek"
+      "age": "Wiek",
+      "thisMonth": "W tym miesiącu",
+      "later": "Później",
+      "today": "Dzisiaj",
+      "tomorrow": "Jutro",
+      "inDays": {
+        "one": "za 1 dzień",
+        "two": "za __count__ dni",
+        "few": "za __count__ dni",
+        "many": "za __count__ dni",
+        "other": "za __count__ dni"
+      },
+      "paused": "Wstrzymane",
+      "types": {
+        "anniversary": "Rocznica ślubu",
+        "memorial": "Dzień pamięci",
+        "other": "Inne"
+      }
     },
     "import_btn": "Importuj CSV",
     "export_btn": "Eksportuj CSV",
@@ -55,7 +83,8 @@
       "back": "Wstecz",
       "add": "Dodaj",
       "comingSoon": "Wkrótce",
-      "loadError": "Błąd zapisywania danych!"
+      "loadError": "Błąd zapisywania danych!",
+      "options": "Opcje"
     },
     "ical": {
       "title": "Kalendarze iCal",
@@ -88,6 +117,29 @@
       "apiUnavailable": "Połączenie iCal jest niedostępne. Uruchom ponownie lub przeinstaluj aplikację.",
       "syncFailed": "Synchronizacja nie powiodła się dla __count__ kalendarzy. Błąd znajduje się pod kalendarzem.",
       "noEvents": "Nie znaleziono obsługiwanych wpisów kalendarza."
+    },
+    "options": {
+      "title": "Opcje",
+      "notifications": "Powiadomienia",
+      "notifyEnabled": "Wyślij mi powiadomienie Homey w dniu wydarzenia",
+      "notifyTime": "Godzina powiadomienia",
+      "notifyDaysBefore": "Przypomnij mi także wcześniej",
+      "off": "Wył.",
+      "daysBefore": {
+        "one": "1 dzień wcześniej",
+        "two": "__count__ dni wcześniej",
+        "few": "__count__ dni wcześniej",
+        "many": "__count__ dni wcześniej",
+        "other": "__count__ dni wcześniej"
+      },
+      "notifyInfo": "Homey sam umieszcza te powiadomienia na Twojej osi czasu, więc Flows nie są potrzebne.",
+      "leapDay": "29 lutego",
+      "leapDayLabel": "W latach nieprzestępnych świętuj",
+      "feb28": "28 lutego",
+      "mar1": "1 marca",
+      "leapDayInfo": "Dla osób urodzonych 29 lutego.",
+      "saved": "Zapisano",
+      "saveError": "Nie udało się zapisać ustawienia:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
   },
   "menu": {
     "title": "Urodziny"
+  },
+  "more_apps": {
+    "section": "Odkryj",
+    "title": "Więcej aplikacji od dewelopera",
+    "subtitle": "Aplikacje na iPhone’a, iPada, Apple TV i Homey",
+    "action": "Zobacz",
+    "aria": "Zobacz więcej aplikacji od dewelopera na jego stronie internetowej"
   }
 }

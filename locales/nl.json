@@ -17,7 +17,7 @@
       "dateOfBirth": "Geboortedatum",
       "category": "Categorie",
       "babyCheckbox": "Negeer geboortejaar",
-      "imageUrl": "Verjaardagskaart image URL",
+      "imageUrl": "URL van de verjaardagskaart",
       "add": "Persoon toevoegen",
       "save": "Opslaan",
       "cancel": "Annuleren",
@@ -27,7 +27,18 @@
         "category": "Selecteer of voer een categorie in",
         "message": "bijv. Gefeliciteerd Jan 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Soort gebeurtenis",
+      "eventTypes": {
+        "birthday": "Verjaardag",
+        "anniversary": "Trouwdag",
+        "memorial": "Herdenking",
+        "other": "Anders"
+      },
+      "paused": "Berichten pauzeren",
+      "pausedHint": "Zolang dit aan staat, starten er voor deze persoon geen Flows of meldingen.",
+      "imageUrlHint": "Laat leeg om geen kaartafbeelding mee te sturen.",
+      "messageHint": "Plaatshouders: {naam} {voornaam} {leeftijd} {categorie} {dagen} (of {name} {firstname} {age} {category} {days}). Voorbeeld: \"Gefeliciteerd {voornaam}, {leeftijd} jaar!\""
     },
     "personList": {
       "title": "Personen",
@@ -40,7 +51,24 @@
       "edit": "Wijzigen",
       "delete": "Verwijderen",
       "searchPlaceholder": "Zoek op naam, categorie of contactgegevens",
-      "allCategories": "Alle categorieën"
+      "allCategories": "Alle categorieën",
+      "thisMonth": "Deze maand",
+      "later": "Later",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "inDays": {
+        "one": "over 1 dag",
+        "two": "over __count__ dagen",
+        "few": "over __count__ dagen",
+        "many": "over __count__ dagen",
+        "other": "over __count__ dagen"
+      },
+      "paused": "Gepauzeerd",
+      "types": {
+        "anniversary": "Trouwdag",
+        "memorial": "Herdenking",
+        "other": "Anders"
+      }
     },
     "main": {
       "subtitle": "Beheer verjaardagen, herinneringen en je verjaardagslijst.",
@@ -58,7 +86,8 @@
       "back": "Terug",
       "add": "Toevoegen",
       "comingSoon": "Binnenkort",
-      "loadError": "Fout bij opslaan van gegevens!"
+      "loadError": "Fout bij opslaan van gegevens!",
+      "options": "Opties"
     },
     "ical": {
       "title": "iCal-agenda’s",
@@ -91,6 +120,29 @@
       "apiUnavailable": "De iCal-verbinding is niet beschikbaar. Herstart of herinstalleer de app.",
       "syncFailed": "Synchronisatie mislukt voor __count__ agenda(’s). Bekijk de fout onder de agenda.",
       "noEvents": "Er zijn geen ondersteunde agenda-items gevonden."
+    },
+    "options": {
+      "title": "Opties",
+      "notifications": "Meldingen",
+      "notifyEnabled": "Stuur mij op de dag zelf een Homey-melding",
+      "notifyTime": "Tijdstip van de melding",
+      "notifyDaysBefore": "Herinner mij ook van tevoren",
+      "off": "Uit",
+      "daysBefore": {
+        "one": "1 dag van tevoren",
+        "two": "__count__ dagen van tevoren",
+        "few": "__count__ dagen van tevoren",
+        "many": "__count__ dagen van tevoren",
+        "other": "__count__ dagen van tevoren"
+      },
+      "notifyInfo": "Homey zet deze meldingen zelf in je tijdlijn, je hebt er geen Flows voor nodig.",
+      "leapDay": "29 februari",
+      "leapDayLabel": "In niet-schrikkeljaren vieren op",
+      "feb28": "28 februari",
+      "mar1": "1 maart",
+      "leapDayInfo": "Voor personen die op 29 februari geboren zijn.",
+      "saved": "Opgeslagen",
+      "saveError": "De instelling kon niet worden opgeslagen:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
     "no_export": "Geen verjaardagen om te exporteren.",
     "clear_confirm": "Weet je zeker dat je alle verjaardagen wilt verwijderen? Dit kan niet ongedaan gemaakt worden.",
     "clear_success": "Alle verjaardagen zijn verwijderd."
+  },
+  "more_apps": {
+    "section": "Ontdek",
+    "title": "Meer apps van de ontwikkelaar",
+    "subtitle": "Apps voor iPhone, iPad, Apple TV en Homey",
+    "action": "Bekijk",
+    "aria": "Bekijk meer apps van de ontwikkelaar op de website van de ontwikkelaar"
   }
 }

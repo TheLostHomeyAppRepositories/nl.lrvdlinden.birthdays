@@ -58,7 +58,7 @@
                         <i class="fa-solid fa-gear"></i>
                     </div>
                       <span data-i18n="settings.main.version">Version</span>
-                      <div class="item-after">v2.1.6</div>
+                      <div class="item-after">v2.1.7</div>
                     </a>
                   </li>
         <li>
@@ -132,6 +132,14 @@
         </a>
     </li>
       <li>
+        <a href="options.html" class="tab-link">
+            <div class="colored-icon yellow">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <span data-i18n="settings.main.options">Options</span>
+        </a>
+    </li>
+      <li>
         <a href="#" class="tab-link" id="clear-btn">
             <div class="colored-icon red">
               <i class="fa-solid fa-trash"></i>
@@ -156,30 +164,21 @@
                 </div>
             </a>
         </li>
-        <li>
-          <a href="https://homey.app/nl-be/apps/author/5b5adc144993120cd55c56d8/page/0/" class="item-link item-content external" target="_blank">
-              <div class="item-media"><img src="img/devs/lucas.jpeg" alt=""></div>
-              <div class="item-inner">
-                  <div class="item-title">Lucas van der Have
-                      <i class="icon f7-icons verified-badge" style="color: #2096f3; background-color: #00000000">checkmark_seal_fill</i>
-                  </div>
-              </div>
-          </a>
-      </li>
-              <li>
-          <a href="https://community.homey.app/u/techniman/summary" class="item-link item-content external" target="_blank">
-              <div class="item-media"><img src="img/devs/tech.jpg" alt=""></div>
-              <div class="item-inner">
-                  <div class="item-title">Techniman
-                      <i class="icon f7-icons verified-badge" style="color: #2096f3; background-color: #00000000">checkmark_seal_fill</i>
-                  </div>
-              </div>
-          </a>
-      </li>
     </ul>
 </div>
 
 
+
+<!-- More apps from the developer -->
+<div class="light-gray-title" data-i18n="more_apps.section">Discover</div>
+<div class="more-apps-card" id="more-apps-card">
+    <div class="more-apps-logo" aria-hidden="true"><span>LR</span><i class="more-apps-dot"></i></div>
+    <div class="more-apps-copy">
+        <div class="more-apps-title" data-i18n="more_apps.title">More apps from the developer</div>
+        <div class="more-apps-subtitle" data-i18n="more_apps.subtitle">Apps for iPhone, iPad, Apple TV and Homey</div>
+    </div>
+    <button type="button" class="more-apps-action" id="more-apps-action" data-i18n="more_apps.action">View</button>
+</div>
 
 <!-- Footer Block -->
 <footer style="margin-top: 20px;">
@@ -199,6 +198,7 @@
 <script defer src="fontawesome/js/fontawesome.js"></script>
 <script type="text/javascript">
     let myHomey;
+    const EVENT_TYPES = ['birthday', 'anniversary', 'memorial', 'other'];
 
     function guid() {
       function s4() {
@@ -211,9 +211,23 @@
         myHomey = Homey;
         document.documentElement.lang = Homey.getLanguage ? Homey.getLanguage() : 'en';
         document.documentElement.dir = document.documentElement.lang === 'ar' ? 'rtl' : 'ltr';
+        if (document.documentElement.dir === 'rtl') {
+            // Framework7 ships a mirrored bundle: chevrons, icons and values on the correct side
+            const f7 = document.querySelector('link[href="css/framework7-bundle.css"]');
+            if (f7) f7.setAttribute('href', 'css/framework7-bundle-rtl.css');
+        }
         document.querySelectorAll('[data-i18n-placeholder]').forEach(function(element) {
             element.placeholder = Homey.__(element.getAttribute('data-i18n-placeholder'));
         });
+
+        const moreAppsAction = document.getElementById('more-apps-action');
+        moreAppsAction.setAttribute('aria-label', Homey.__('more_apps.aria'));
+        function openMoreApps(e) {
+            if (e) { e.preventDefault(); e.stopPropagation(); }
+            Homey.openURL('https://lrvdlinden.app');
+        }
+        moreAppsAction.addEventListener('click', openMoreApps);
+        document.getElementById('more-apps-card').addEventListener('click', openMoreApps);
 
         document.getElementById('importeer-btn').addEventListener('click', function(e) {
             e.preventDefault();
@@ -229,7 +243,7 @@
                 }
                 
                 // Create CSV
-                let csvContent = "name,dateOfBirth,mobile,mobile2,message,category,imageUrl,isBaby\n";
+                let csvContent = "name,dateOfBirth,mobile,mobile2,message,category,imageUrl,isBaby,eventType,paused\n";
                 persons.forEach(function(p) {
                     let row = [
                         p.name || "",
@@ -239,7 +253,9 @@
                         p.message || "",
                         p.category || "",
                         p.imageUrl || "",
-                        p.isBaby ? "true" : "false"
+                        p.isBaby ? "true" : "false",
+                        EVENT_TYPES.includes(p.eventType) ? p.eventType : "birthday",
+                        p.paused === true ? "true" : "false"
                     ].map(field => `"${String(field).replace(/"/g, '""')}"`).join(",");
                     csvContent += row + "\n";
                 });
@@ -300,7 +316,7 @@
 
                 // parse header
                 const header = rows[0].split(',').map(h => h.replace(/^"|"$/g, '').trim());
-                const expectedFields = ["name", "dateOfBirth", "mobile", "mobile2", "message", "category", "imageUrl", "isBaby"];
+                const expectedFields = ["name", "dateOfBirth", "mobile", "mobile2", "message", "category", "imageUrl", "isBaby", "eventType", "paused"];
 
                 // very basic check
                 if (!header.includes("name") || !header.includes("dateOfBirth")) {
@@ -339,8 +355,10 @@
                             if (val.startsWith('"') && val.endsWith('"')) {
                                 val = val.substring(1, val.length - 1).replace(/""/g, '"');
                             }
-                            if (h === 'isBaby') {
+                            if (h === 'isBaby' || h === 'paused') {
                                 p[h] = (val.toLowerCase() === 'true');
+                            } else if (h === 'eventType') {
+                                p[h] = EVENT_TYPES.includes(val.toLowerCase()) ? val.toLowerCase() : 'birthday';
                             } else {
                                 p[h] = val;
                             }
@@ -348,7 +366,10 @@
                     });
 
                     if (p.name && p.dateOfBirth) {
-                         if (!p.imageUrl) p.imageUrl = "https://raw.githubusercontent.com/LRvdLinden/Homey_Brands/main/Birthdays/birthday_card.png";
+                         // Issue #20: an empty card image stays empty (no default card is sent)
+                         if (!p.imageUrl) p.imageUrl = "";
+                         if (!p.eventType) p.eventType = "birthday";
+                         if (typeof p.paused !== "boolean") p.paused = false;
                          newPersons.push(p);
                     }
                 }

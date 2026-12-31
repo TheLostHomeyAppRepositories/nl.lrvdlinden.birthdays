@@ -1,17 +1,3 @@
-Birthdays for Homey
+Never miss a birthday, wedding anniversary or memorial day again. Keep them all in one list: add people by hand, import a CSV file or subscribe to an iCal calendar such as Google Calendar. At a time you choose, Homey reminds you on the day itself and, if you like, a few days in advance, so there is still time to buy a present.
 
-Manage birthdays and receive reliable reminders in Homey. You can also use apps such as WhatsApp for Homey to send a personal congratulations directly to the birthday person.
-
-Features:
-- Add, edit, search and filter birthdays by category.
-- Use birthday details, age, category and images in Flow tokens.
-- Trigger Flows for today's birthdays and upcoming birthdays.
-- Subscribe to online iCal calendars, including calendars shared by Google Calendar.
-- Import local .ics calendar files.
-- Uses the timezone configured on the user's Homey.
-
-Usage:
-Install the app, open the app settings and add birthdays manually or import them using CSV, an iCal subscription URL or an .ics file. Existing birthday lists and Flows remain supported.
-
-Supported languages:
-English, Dutch, German, French, Italian, Swedish, Norwegian, Spanish, Danish, Russian, Polish, Korean and Arabic.
+Want to congratulate someone personally? Send a message through apps like WhatsApp for Homey, with their first name and age filled in automatically and an optional card image. Dashboard widgets show who is celebrating today, this month and soon, and birthdays on 29 February are taken care of too.

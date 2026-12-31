@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Upcoming birthdays</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: #111827;
+    }
+
+    .card {
+      position: relative;
+      height: 100%;
+      padding: 15px 16px;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, #ef35aa, #9b36f2);
+    }
+
+    [dir="rtl"] .card::before {
+      inset: 0 0 0 auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+
+    .appIcon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #ef35aa;
+      box-shadow: 0 6px 16px rgba(239, 53, 170, 0.24);
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .appIcon::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      background: #ffffff;
+      mask: url("./icon.svg") center / contain no-repeat;
+      -webkit-mask: url("./icon.svg") center / contain no-repeat;
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(17, 24, 39, 0.62);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: calc(100% - 55px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: #f8f3f7;
+      box-shadow: inset 0 0 0 1px rgba(239, 53, 170, 0.08);
+      flex: 0 0 auto;
+    }
+
+    .person.isToday {
+      box-shadow: inset 0 0 0 1.5px rgba(239, 53, 170, 0.45);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(239, 53, 170, 0.18), rgba(155, 54, 242, 0.13));
+      color: #ad1e7c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .avatar svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .avatar.anniversary {
+      background: linear-gradient(145deg, rgba(155, 54, 242, 0.20), rgba(239, 53, 170, 0.12));
+      color: #7322c4;
+    }
+
+    .avatar.memorial {
+      background: rgba(100, 116, 139, 0.16);
+      color: #475569;
+    }
+
+    .isToday .avatar {
+      background: linear-gradient(145deg, #d01f8e, #8326dc);
+      color: #ffffff;
+    }
+
+    .info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .name {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .nameText {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ageInline {
+      flex: 0 0 auto;
+      margin-inline-start: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #c6248c;
+      white-space: nowrap;
+    }
+
+    .meta {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(17, 24, 39, 0.62);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .when {
+      flex: 0 1 auto;
+      max-width: 40%;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(239, 53, 170, 0.10);
+      color: #c6248c;
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .isToday .when {
+      background: linear-gradient(145deg, #d01f8e, #8326dc);
+      color: #ffffff;
+    }
+
+    .empty {
+      height: calc(100% - 55px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .emptyTitle {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .emptyText {
+      margin-top: 7px;
+      max-width: 260px;
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: rgba(17, 24, 39, 0.62);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html,
+      body {
+        color: #f8fafc;
+      }
+
+      .card {
+        background: #17171a;
+      }
+
+      .subtitle,
+      .meta,
+      .emptyText {
+        color: rgba(248, 250, 252, 0.68);
+      }
+
+      .person {
+        background: #242126;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+
+      .person.isToday {
+        box-shadow: inset 0 0 0 1.5px rgba(255, 125, 203, 0.55);
+      }
+
+      .avatar {
+        background: rgba(239, 53, 170, 0.20);
+        color: #ff7dcb;
+      }
+
+      .avatar.anniversary {
+        background: rgba(155, 54, 242, 0.24);
+        color: #c9a2ff;
+      }
+
+      .avatar.memorial {
+        background: rgba(148, 163, 184, 0.18);
+        color: #cbd5e1;
+      }
+
+      .ageInline {
+        color: #ff7dcb;
+      }
+
+      .when {
+        background: rgba(239, 53, 170, 0.18);
+        color: #ff7dcb;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" id="card">
+    <div class="empty" aria-live="polite"></div>
+  </div>
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      const card = document.getElementById('card');
+      const translations = {"en":{"title":"Upcoming birthdays","next":"Next {n}","empty":"No upcoming birthdays","help":"Add birthdays in the app settings to show them here.","loading":"Loading birthdays...","loadError":"Could not load birthdays","errorHelp":"Please try again later.","baby":"Baby","today":"Today","tomorrow":"Tomorrow","inDays":{"one":"In {n} day","other":"In {n} days"},"anniversary":"Wedding anniversary","memorial":"Memorial day","turns":{"other":"turns {n}"},"years":{"one":"{n} year","other":"{n} years"}},"nl":{"title":"Komende verjaardagen","next":"Volgende {n}","empty":"Geen komende verjaardagen","help":"Voeg verjaardagen toe in de app-instellingen om ze hier te tonen.","loading":"Verjaardagen laden...","loadError":"Kon verjaardagen niet laden","errorHelp":"Probeer het later opnieuw.","baby":"Baby","today":"Vandaag","tomorrow":"Morgen","inDays":{"one":"Over {n} dag","other":"Over {n} dagen"},"anniversary":"Trouwdag","memorial":"Herdenking","turns":{"other":"wordt {n}"},"years":{"other":"{n} jaar"}},"de":{"title":"Anstehende Geburtstage","next":"Nächste {n}","empty":"Keine anstehenden Geburtstage","help":"Füge Geburtstage in den App-Einstellungen hinzu, um sie hier anzuzeigen.","loading":"Geburtstage werden geladen...","loadError":"Geburtstage konnten nicht geladen werden","errorHelp":"Bitte versuche es später erneut.","baby":"Baby","today":"Heute","tomorrow":"Morgen","inDays":{"one":"In {n} Tag","other":"In {n} Tagen"},"anniversary":"Hochzeitstag","memorial":"Gedenktag","turns":{"other":"wird {n}"},"years":{"one":"{n} Jahr","other":"{n} Jahre"}},"fr":{"title":"Anniversaires à venir","next":"{n} prochains","empty":"Aucun anniversaire à venir","help":"Ajoutez des anniversaires dans les réglages de l’application pour les afficher ici.","loading":"Chargement des anniversaires...","loadError":"Impossible de charger les anniversaires","errorHelp":"Veuillez réessayer plus tard.","baby":"Bébé","today":"Aujourd’hui","tomorrow":"Demain","inDays":{"one":"Dans {n} jour","other":"Dans {n} jours"},"anniversary":"Anniversaire de mariage","memorial":"Commémoration","turns":{"one":"aura {n} an","other":"aura {n} ans"},"years":{"one":"{n} an","other":"{n} ans"}},"it":{"title":"Prossimi compleanni","next":"Prossimi {n}","empty":"Nessun compleanno in arrivo","help":"Aggiungi i compleanni nelle impostazioni dell’app per visualizzarli qui.","loading":"Caricamento compleanni...","loadError":"Impossibile caricare i compleanni","errorHelp":"Riprova più tardi.","baby":"Bebè","today":"Oggi","tomorrow":"Domani","inDays":{"one":"Tra {n} giorno","other":"Tra {n} giorni"},"anniversary":"Anniversario di matrimonio","memorial":"Commemorazione","turns":{"one":"compie {n} anno","other":"compie {n} anni"},"years":{"one":"{n} anno","other":"{n} anni"}},"sv":{"title":"Kommande födelsedagar","next":"Nästa {n}","empty":"Inga kommande födelsedagar","help":"Lägg till födelsedagar i appinställningarna för att visa dem här.","loading":"Laddar födelsedagar...","loadError":"Kunde inte ladda födelsedagar","errorHelp":"Försök igen senare.","baby":"Baby","today":"Idag","tomorrow":"I morgon","inDays":{"one":"Om {n} dag","other":"Om {n} dagar"},"anniversary":"Bröllopsdag","memorial":"Minnesdag","turns":{"other":"fyller {n}"},"years":{"other":"{n} år"}},"no":{"title":"Kommende bursdager","next":"Neste {n}","empty":"Ingen kommende bursdager","help":"Legg til bursdager i appinnstillingene for å vise dem her.","loading":"Laster bursdager...","loadError":"Kunne ikke laste bursdager","errorHelp":"Prøv igjen senere.","baby":"Baby","today":"I dag","tomorrow":"I morgen","inDays":{"one":"Om {n} dag","other":"Om {n} dager"},"anniversary":"Bryllupsdag","memorial":"Minnedag","turns":{"other":"fyller {n}"},"years":{"other":"{n} år"}},"es":{"title":"Próximos cumpleaños","next":"Próximos {n}","empty":"No hay próximos cumpleaños","help":"Añade cumpleaños en los ajustes de la app para mostrarlos aquí.","loading":"Cargando cumpleaños...","loadError":"No se pudieron cargar los cumpleaños","errorHelp":"Inténtalo de nuevo más tarde.","baby":"Bebé","today":"Hoy","tomorrow":"Mañana","inDays":{"one":"En {n} día","other":"En {n} días"},"anniversary":"Aniversario de boda","memorial":"Conmemoración","turns":{"other":"cumple {n}"},"years":{"one":"{n} año","other":"{n} años"}},"da":{"title":"Kommende fødselsdage","next":"Næste {n}","empty":"Ingen kommende fødselsdage","help":"Tilføj fødselsdage i appindstillingerne for at vise dem her.","loading":"Indlæser fødselsdage...","loadError":"Kunne ikke indlæse fødselsdage","errorHelp":"Prøv igen senere.","baby":"Baby","today":"I dag","tomorrow":"I morgen","inDays":{"one":"Om {n} dag","other":"Om {n} dage"},"anniversary":"Bryllupsdag","memorial":"Mindedag","turns":{"other":"fylder {n}"},"years":{"other":"{n} år"}},"ru":{"title":"Ближайшие дни рождения","next":"Следующие {n}","empty":"Нет предстоящих дней рождения","help":"Добавьте дни рождения в настройках приложения, чтобы увидеть их здесь.","loading":"Загрузка дней рождения...","loadError":"Не удалось загрузить дни рождения","errorHelp":"Попробуйте позже.","baby":"Малыш","today":"Сегодня","tomorrow":"Завтра","inDays":{"one":"Через {n} день","few":"Через {n} дня","many":"Через {n} дней","other":"Через {n} дня"},"anniversary":"Годовщина свадьбы","memorial":"День памяти","turns":{"other":"исполнится {n}"},"years":{"one":"{n} год","few":"{n} года","many":"{n} лет","other":"{n} года"}},"pl":{"title":"Nadchodzące urodziny","next":"Następne {n}","empty":"Brak nadchodzących urodzin","help":"Dodaj urodziny w ustawieniach aplikacji, aby je tutaj wyświetlić.","loading":"Ładowanie urodzin...","loadError":"Nie udało się wczytać urodzin","errorHelp":"Spróbuj ponownie później.","baby":"Niemowlę","today":"Dzisiaj","tomorrow":"Jutro","inDays":{"one":"Za {n} dzień","few":"Za {n} dni","many":"Za {n} dni","other":"Za {n} dnia"},"anniversary":"Rocznica ślubu","memorial":"Rocznica pamięci","turns":{"one":"skończy {n} rok","few":"skończy {n} lata","many":"skończy {n} lat","other":"skończy {n} roku"},"years":{"one":"{n} rok","few":"{n} lata","many":"{n} lat","other":"{n} roku"}},"ko":{"title":"다가오는 생일","next":"다음 {n}개","empty":"다가오는 생일이 없습니다","help":"여기에 표시하려면 앱 설정에서 생일을 추가하세요.","loading":"생일 불러오는 중...","loadError":"생일을 불러올 수 없습니다","errorHelp":"나중에 다시 시도하세요.","baby":"아기","today":"오늘","tomorrow":"내일","inDays":{"other":"{n}일 후"},"anniversary":"결혼기념일","memorial":"기일","turns":{"other":"{n}세 생일"},"years":{"other":"{n}주년"}},"ar":{"title":"أعياد الميلاد القادمة","next":"القادمة: {n}","empty":"لا توجد أعياد ميلاد قادمة","help":"أضف أعياد الميلاد في إعدادات التطبيق لعرضها هنا.","loading":"جارٍ تحميل أعياد الميلاد...","loadError":"تعذر تحميل أعياد الميلاد","errorHelp":"يرجى المحاولة مرة أخرى لاحقًا.","baby":"رضيع","today":"اليوم","tomorrow":"غدًا","inDays":{"zero":"بعد {n} يوم","one":"بعد يوم واحد","two":"بعد يومين","few":"بعد {n} أيام","many":"بعد {n} يومًا","other":"بعد {n} يوم"},"anniversary":"ذكرى الزواج","memorial":"ذكرى","turns":{"other":"يبلغ {n}"},"years":{"zero":"{n} سنة","one":"سنة واحدة","two":"سنتان","few":"{n} سنوات","many":"{n} سنة","other":"{n} سنة"}}};
+      const COUNTS = [3, 4, 5];
+      const settings = (Homey.getSettings && Homey.getSettings()) || {};
+      const count = COUNTS.includes(Number(settings.count)) ? Number(settings.count) : 3;
+      // 30px padding + 55px header + 58px per row + 8px gap between rows (275 for 3 rows).
+      Homey.ready({ height: 77 + 66 * count });
+
+      const ICONS = {
+        anniversary: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 4.5l2 2 2-2"/></svg>',
+        memorial: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.6 1.8 2.4 3.1 2.4 4.3A2.4 2.4 0 0 1 12 9.7a2.4 2.4 0 0 1-2.4-2.4C9.6 6.1 10.4 4.8 12 3z"/><rect x="9" y="12" width="6" height="9" rx="1"/></svg>'
+      };
+
+      function escapeHtml(value) { return String(value === null || value === undefined ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
+      function langOf(data) { return data && translations[data.language] ? data.language : 'en'; }
+      function preferred() { const language = (Homey.getLanguage && Homey.getLanguage()) || document.documentElement.lang || (navigator.language || 'en').slice(0, 2); return translations[language] ? language : 'en'; }
+      function formatNumber(n, locale) { try { return new Intl.NumberFormat(locale).format(n); } catch (e) { return String(n); } }
+      function plural(entry, n, locale) {
+        if (typeof entry === 'string') return entry.replace('{n}', formatNumber(n, locale));
+        let category = 'other';
+        try { category = new Intl.PluralRules(locale).select(n); } catch (e) { /* keep "other" */ }
+        return (entry[category] || entry.other).replace('{n}', formatNumber(n, locale));
+      }
+      function initials(name) {
+        const words = String(name || '').trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return '?';
+        const first = Array.from(words[0])[0] || '';
+        const last = words.length > 1 ? (Array.from(words[words.length - 1])[0] || '') : '';
+        return (first + last).toLocaleUpperCase();
+      }
+      function formatDate(item, locale) {
+        const date = new Date(Date.UTC(item.year || Number(String(item.date).slice(0, 4)), item.month - 1, item.day, 12));
+        try { return new Intl.DateTimeFormat(locale + '-u-ca-gregory', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(date); } catch (e) { return item.day + '/' + item.month; }
+      }
+      function whenText(days, t, locale) {
+        if (days === 0) return t.today;
+        if (days === 1) return t.tomorrow;
+        return plural(t.inDays, days, locale);
+      }
+      function ageText(item, t, locale) {
+        if (item.isBaby) return item.eventType === 'birthday' ? t.baby : '';
+        if (item.turning === null || item.turning === undefined) return '';
+        return item.eventType === 'birthday' ? plural(t.turns, item.turning, locale) : plural(t.years, item.turning, locale);
+      }
+      function setDocument(language, t) {
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+        document.title = t.title;
+      }
+      function header(t, subtitle) {
+        return `<div class="header"><div class="appIcon" aria-hidden="true"></div><div><div class="title">${escapeHtml(t.title)}</div>${subtitle ? `<div class="subtitle">${escapeHtml(subtitle)}</div>` : ''}</div></div>`;
+      }
+      function render(data) {
+        const language = langOf(data), t = translations[language], locale = data.locale || 'en-GB';
+        const items = Array.isArray(data.items) ? data.items : [];
+        setDocument(language, t);
+        if (!items.length) {
+          card.innerHTML = header(t, '') + `<div class="empty" aria-live="polite"><div class="emptyTitle">${escapeHtml(t.empty)}</div><div class="emptyText">${escapeHtml(t.help)}</div></div>`;
+          return;
+        }
+        card.innerHTML = header(t, plural(t.next, items.length, locale)) + '<div class="list">' + items.map(item => {
+          const type = ['anniversary', 'memorial'].includes(item.eventType) ? item.eventType : 'birthday';
+          const avatar = ICONS[type] || escapeHtml(initials(item.name));
+          const age = ageText(item, t, locale);
+          const meta = [formatDate(item, locale), type !== 'birthday' ? t[type] : '', item.category].filter(Boolean).join(' · ');
+          return `<div class="person${item.daysUntil === 0 ? ' isToday' : ''}"><div class="avatar ${type}" aria-hidden="true">${avatar}</div><div class="info"><div class="name"><span class="nameText">${escapeHtml(item.name)}</span>${age ? `<span class="ageInline">${escapeHtml(age)}</span>` : ''}</div><div class="meta">${escapeHtml(meta)}</div></div><div class="when">${escapeHtml(whenText(item.daysUntil, t, locale))}</div></div>`;
+        }).join('') + '</div>';
+      }
+      function renderError() {
+        const language = preferred(), t = translations[language];
+        setDocument(language, t);
+        card.innerHTML = header(t, '') + `<div class="empty" role="alert"><div class="emptyTitle">${escapeHtml(t.loadError)}</div><div class="emptyText">${escapeHtml(t.errorHelp)}</div></div>`;
+      }
+
+      (function () { const language = preferred(); setDocument(language, translations[language]); card.textContent = translations[language].loading; })();
+      function loadData() { Homey.api('GET', '/?count=' + count, {}).then(d => render(d || {})).catch(renderError); }
+      loadData();
+      setInterval(loadData, 60000);
+    }
+  </script>
+</body>
+</html>

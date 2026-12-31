@@ -11,7 +11,7 @@
       "dateOfBirth": "Födelsedatum",
       "category": "Kategori",
       "babyCheckbox": "Ignorera födelseår",
-      "imageUrl": "URL Image",
+      "imageUrl": "Bild-URL för födelsedagskort",
       "add": "Lägg till person",
       "save": "Spara",
       "cancel": "Avbryt",
@@ -21,7 +21,18 @@
         "category": "Välj eller ange en kategori",
         "message": "t.ex. Grattis på födelsedagen Anna 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Typ av händelse",
+      "eventTypes": {
+        "birthday": "Födelsedag",
+        "anniversary": "Bröllopsdag",
+        "memorial": "Minnesdag",
+        "other": "Annat"
+      },
+      "paused": "Pausa meddelanden",
+      "pausedHint": "Så länge pausen gäller startas inga Flows eller aviseringar för den här personen.",
+      "imageUrlHint": "Lämna tomt för att inte skicka någon kortbild.",
+      "messageHint": "Platshållare: {name} {firstname} {age} {category} {days}. Exempel: ”Grattis på födelsedagen {firstname}, {age} år!”"
     },
     "personList": {
       "title": "Personer",
@@ -34,7 +45,24 @@
       "delete": "Radera",
       "searchPlaceholder": "Sök namn, kategori eller kontaktuppgifter",
       "allCategories": "Alla kategorier",
-      "age": "Ålder"
+      "age": "Ålder",
+      "thisMonth": "Den här månaden",
+      "later": "Senare",
+      "today": "I dag",
+      "tomorrow": "I morgon",
+      "inDays": {
+        "one": "om 1 dag",
+        "two": "om __count__ dagar",
+        "few": "om __count__ dagar",
+        "many": "om __count__ dagar",
+        "other": "om __count__ dagar"
+      },
+      "paused": "Pausad",
+      "types": {
+        "anniversary": "Bröllopsdag",
+        "memorial": "Minnesdag",
+        "other": "Annat"
+      }
     },
     "import_btn": "Importera CSV",
     "export_btn": "Exportera CSV",
@@ -55,7 +83,8 @@
       "back": "Tillbaka",
       "add": "Lägg till",
       "comingSoon": "Kommer snart",
-      "loadError": "Fel när data sparades!"
+      "loadError": "Fel när data sparades!",
+      "options": "Alternativ"
     },
     "ical": {
       "title": "iCal-kalendrar",
@@ -88,6 +117,29 @@
       "apiUnavailable": "iCal-anslutningen är inte tillgänglig. Starta om eller installera om appen.",
       "syncFailed": "Synkroniseringen misslyckades för __count__ kalender/kalendrar. Se felet under kalendern.",
       "noEvents": "Inga kalenderposter som stöds hittades."
+    },
+    "options": {
+      "title": "Alternativ",
+      "notifications": "Aviseringar",
+      "notifyEnabled": "Skicka en Homey-avisering till mig på dagen",
+      "notifyTime": "Tid för aviseringen",
+      "notifyDaysBefore": "Påminn mig även i förväg",
+      "off": "Av",
+      "daysBefore": {
+        "one": "1 dag före",
+        "two": "__count__ dagar före",
+        "few": "__count__ dagar före",
+        "many": "__count__ dagar före",
+        "other": "__count__ dagar före"
+      },
+      "notifyInfo": "Homey lägger själv dessa aviseringar i din tidslinje, så inga Flows behövs.",
+      "leapDay": "29 februari",
+      "leapDayLabel": "Under år som inte är skottår, fira den",
+      "feb28": "28 februari",
+      "mar1": "1 mars",
+      "leapDayInfo": "För personer som är födda den 29 februari.",
+      "saved": "Sparat",
+      "saveError": "Det gick inte att spara inställningen:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
   },
   "menu": {
     "title": "Födelsedagar"
+  },
+  "more_apps": {
+    "section": "Upptäck",
+    "title": "Fler appar från utvecklaren",
+    "subtitle": "Appar för iPhone, iPad, Apple TV och Homey",
+    "action": "Visa",
+    "aria": "Visa fler appar från utvecklaren på utvecklarens webbplats"
   }
 }

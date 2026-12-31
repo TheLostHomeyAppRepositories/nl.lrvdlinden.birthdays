@@ -19,7 +19,8 @@
       "back": "رجوع",
       "add": "إضافة",
       "comingSoon": "قريبًا",
-      "loadError": "خطأ في حفظ البيانات!"
+      "loadError": "خطأ في حفظ البيانات!",
+      "options": "خيارات"
     },
     "person": {
       "placeholders": {
@@ -40,7 +41,18 @@
       "category": "الفئة",
       "add": "إضافة شخص",
       "save": "حفظ",
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "eventType": "نوع المناسبة",
+      "eventTypes": {
+        "birthday": "عيد ميلاد",
+        "anniversary": "ذكرى الزواج",
+        "memorial": "ذكرى وفاة",
+        "other": "أخرى"
+      },
+      "paused": "إيقاف الرسائل مؤقتًا",
+      "pausedHint": "أثناء الإيقاف المؤقت لا تُشغَّل أي Flows أو إشعارات لهذا الشخص.",
+      "imageUrlHint": "اتركه فارغًا لعدم إرسال صورة بطاقة.",
+      "messageHint": "العناصر النائبة: {name} {firstname} {age} {category} {days}. مثال: \"عيد ميلاد سعيد يا {firstname}، {age} عامًا!\""
     },
     "title": "إعدادات أعياد الميلاد",
     "description": "اضبط هنا إشعارات أعياد الميلاد التي تريد تلقيها.",
@@ -58,7 +70,24 @@
       "edit": "تعديل",
       "delete": "حذف",
       "searchPlaceholder": "البحث بالاسم أو الفئة أو بيانات الاتصال",
-      "allCategories": "كل الفئات"
+      "allCategories": "كل الفئات",
+      "thisMonth": "هذا الشهر",
+      "later": "لاحقًا",
+      "today": "اليوم",
+      "tomorrow": "غدًا",
+      "inDays": {
+        "one": "بعد يوم واحد",
+        "two": "بعد يومين",
+        "few": "بعد __count__ أيام",
+        "many": "بعد __count__ يومًا",
+        "other": "بعد __count__ يوم"
+      },
+      "paused": "متوقف مؤقتًا",
+      "types": {
+        "anniversary": "ذكرى الزواج",
+        "memorial": "ذكرى وفاة",
+        "other": "أخرى"
+      }
     },
     "ical": {
       "title": "تقويمات iCal",
@@ -91,6 +120,29 @@
       "apiUnavailable": "اتصال iCal غير متاح. أعد تشغيل التطبيق أو ثبّته مجددًا.",
       "syncFailed": "فشلت مزامنة __count__ من التقويمات. راجع الخطأ أسفل التقويم.",
       "noEvents": "لم يتم العثور على عناصر تقويم مدعومة."
+    },
+    "options": {
+      "title": "خيارات",
+      "notifications": "الإشعارات",
+      "notifyEnabled": "أرسل لي إشعار Homey في يوم المناسبة",
+      "notifyTime": "وقت الإشعار",
+      "notifyDaysBefore": "ذكّرني مسبقًا أيضًا",
+      "off": "إيقاف",
+      "daysBefore": {
+        "one": "قبل يوم واحد",
+        "two": "قبل يومين",
+        "few": "قبل __count__ أيام",
+        "many": "قبل __count__ يومًا",
+        "other": "قبل __count__ يوم"
+      },
+      "notifyInfo": "يضيف Homey هذه الإشعارات إلى الخط الزمني بنفسه، لذلك لا حاجة إلى Flows.",
+      "leapDay": "29 فبراير",
+      "leapDayLabel": "في السنوات غير الكبيسة، يُحتفل في",
+      "feb28": "28 فبراير",
+      "mar1": "1 مارس",
+      "leapDayInfo": "للأشخاص المولودين في 29 فبراير.",
+      "saved": "تم الحفظ",
+      "saveError": "تعذّر حفظ الإعداد:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
     "no_export": "لا توجد أعياد ميلاد للتصدير.",
     "clear_confirm": "هل تريد حذف جميع أعياد الميلاد؟ لا يمكن التراجع عن ذلك.",
     "clear_success": "تم حذف جميع أعياد الميلاد."
+  },
+  "more_apps": {
+    "section": "اكتشف",
+    "title": "المزيد من تطبيقات المطوّر",
+    "subtitle": "تطبيقات لـ iPhone وiPad وApple TV وHomey",
+    "action": "عرض",
+    "aria": "عرض المزيد من تطبيقات المطوّر على موقعه الإلكتروني"
   }
 }

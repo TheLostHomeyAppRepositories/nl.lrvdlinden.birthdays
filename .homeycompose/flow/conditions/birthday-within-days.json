@@ -1,0 +1,87 @@
+{
+  "id": "birthday-within-days",
+  "title": {
+    "en": "Someone has a birthday within a number of days",
+    "nl": "Iemand is binnen een aantal dagen jarig",
+    "de": "Jemand hat innerhalb einiger Tage Geburtstag",
+    "fr": "Quelqu’un fête son anniversaire dans quelques jours",
+    "it": "Qualcuno compie gli anni entro alcuni giorni",
+    "sv": "Någon fyller år inom ett antal dagar",
+    "no": "Noen har bursdag innen et antall dager",
+    "es": "Alguien cumple años dentro de unos días",
+    "da": "Nogen har fødselsdag inden for et antal dage",
+    "ru": "У кого-то день рождения в течение нескольких дней",
+    "pl": "Ktoś ma urodziny w ciągu kilku dni",
+    "ko": "며칠 안에 누군가의 생일입니다",
+    "ar": "لدى شخص ما عيد ميلاد خلال عدد من الأيام"
+  },
+  "titleFormatted": {
+    "en": "Someone !{{has|does not have}} a birthday within [[days]] days",
+    "nl": "Iemand !{{is|is niet}} binnen [[days]] dagen jarig",
+    "de": "Jemand !{{hat|hat nicht}} innerhalb von [[days]] Tagen Geburtstag",
+    "fr": "Quelqu’un !{{fête|ne fête pas}} son anniversaire dans les [[days]] jours",
+    "it": "Qualcuno !{{compie|non compie}} gli anni entro [[days]] giorni",
+    "sv": "Någon !{{fyller|fyller inte}} år inom [[days]] dagar",
+    "no": "Noen !{{har|har ikke}} bursdag innen [[days]] dager",
+    "es": "Alguien !{{cumple|no cumple}} años dentro de [[days]] días",
+    "da": "Nogen !{{har|har ikke}} fødselsdag inden for [[days]] dage",
+    "ru": "У кого-то !{{есть|нет}} день рождения в течение [[days]] дн.",
+    "pl": "Ktoś !{{ma|nie ma}} urodzin w ciągu [[days]] dni",
+    "ko": "[[days]]일 안에 생일인 사람이 !{{있습니다|없습니다}}",
+    "ar": "!{{يوجد|لا يوجد}} عيد ميلاد خلال [[days]] أيام"
+  },
+  "hint": {
+    "en": "0 days means today. Paused persons are not counted.",
+    "nl": "0 dagen betekent vandaag. Gepauzeerde personen tellen niet mee.",
+    "de": "0 Tage bedeutet heute. Pausierte Personen zählen nicht.",
+    "fr": "0 jour signifie aujourd’hui. Les personnes en pause ne sont pas comptées.",
+    "it": "0 giorni significa oggi. Le persone in pausa non vengono conteggiate.",
+    "sv": "0 dagar betyder idag. Pausade personer räknas inte.",
+    "no": "0 dager betyr i dag. Personer på pause telles ikke.",
+    "es": "0 días significa hoy. No se cuentan las personas en pausa.",
+    "da": "0 dage betyder i dag. Personer på pause tælles ikke med.",
+    "ru": "0 дней означает сегодня. Приостановленные не учитываются.",
+    "pl": "0 dni oznacza dzisiaj. Wstrzymane osoby nie są liczone.",
+    "ko": "0일은 오늘을 의미합니다. 일시 중지된 사람은 포함되지 않습니다.",
+    "ar": "0 يوم يعني اليوم. لا يتم احتساب الأشخاص الموقوفين مؤقتًا."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "days",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "title": {
+        "en": "Days",
+        "nl": "Dagen",
+        "de": "Tage",
+        "fr": "Jours",
+        "it": "Giorni",
+        "sv": "Dagar",
+        "no": "Dager",
+        "es": "Días",
+        "da": "Dage",
+        "ru": "Дни",
+        "pl": "Dni",
+        "ko": "일수",
+        "ar": "الأيام"
+      },
+      "placeholder": {
+        "en": "7",
+        "nl": "7",
+        "de": "7",
+        "fr": "7",
+        "it": "7",
+        "sv": "7",
+        "no": "7",
+        "es": "7",
+        "da": "7",
+        "ru": "7",
+        "pl": "7",
+        "ko": "7",
+        "ar": "7"
+      }
+    }
+  ]
+}

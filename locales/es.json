@@ -11,7 +11,7 @@
       "dateOfBirth": "Fecha de nacimiento",
       "category": "Categoría",
       "babyCheckbox": "Ignorar el año de nacimiento",
-      "imageUrl": "Birthday card image URL",
+      "imageUrl": "URL de la imagen de la tarjeta de cumpleaños",
       "add": "Añadir persona",
       "save": "Guardar",
       "cancel": "Cancelar",
@@ -21,7 +21,18 @@
         "category": "Selecciona o introduce una categoría",
         "message": "p. ej. Feliz cumpleaños María 🎉🍻",
         "imageUrl": "https://"
-      }
+      },
+      "eventType": "Tipo de evento",
+      "eventTypes": {
+        "birthday": "Cumpleaños",
+        "anniversary": "Aniversario de boda",
+        "memorial": "Conmemoración",
+        "other": "Otro"
+      },
+      "paused": "Pausar mensajes",
+      "pausedHint": "Mientras esté en pausa, no se inician Flows ni notificaciones para esta persona.",
+      "imageUrlHint": "Déjalo vacío para no enviar ninguna imagen de tarjeta.",
+      "messageHint": "Marcadores: {name} {firstname} {age} {category} {days}. Ejemplo: «¡Feliz cumpleaños, {firstname}, {age} años!»"
     },
     "personList": {
       "title": "Personas",
@@ -34,7 +45,24 @@
       "delete": "Eliminar",
       "searchPlaceholder": "Buscar por nombre, categoría o contacto",
       "allCategories": "Todas las categorías",
-      "age": "Edad"
+      "age": "Edad",
+      "thisMonth": "Este mes",
+      "later": "Más adelante",
+      "today": "Hoy",
+      "tomorrow": "Mañana",
+      "inDays": {
+        "one": "en 1 día",
+        "two": "en __count__ días",
+        "few": "en __count__ días",
+        "many": "en __count__ días",
+        "other": "en __count__ días"
+      },
+      "paused": "En pausa",
+      "types": {
+        "anniversary": "Aniversario",
+        "memorial": "Conmemoración",
+        "other": "Otro"
+      }
     },
     "import_btn": "Importar CSV",
     "export_btn": "Exportar CSV",
@@ -55,7 +83,8 @@
       "back": "Atrás",
       "add": "Añadir",
       "comingSoon": "Próximamente",
-      "loadError": "¡Error al guardar los datos!"
+      "loadError": "¡Error al guardar los datos!",
+      "options": "Opciones"
     },
     "ical": {
       "title": "Calendarios iCal",
@@ -88,6 +117,29 @@
       "apiUnavailable": "La conexión iCal no está disponible. Reinicia o reinstala la aplicación.",
       "syncFailed": "La sincronización falló para __count__ calendario(s). Consulta el error debajo del calendario.",
       "noEvents": "No se encontraron elementos de calendario compatibles."
+    },
+    "options": {
+      "title": "Opciones",
+      "notifications": "Notificaciones",
+      "notifyEnabled": "Enviarme una notificación de Homey ese mismo día",
+      "notifyTime": "Hora de la notificación",
+      "notifyDaysBefore": "Recordármelo también con antelación",
+      "off": "Desactivado",
+      "daysBefore": {
+        "one": "1 día antes",
+        "two": "__count__ días antes",
+        "few": "__count__ días antes",
+        "many": "__count__ días antes",
+        "other": "__count__ días antes"
+      },
+      "notifyInfo": "Homey publica estas notificaciones en tu cronología por sí mismo, sin necesidad de Flows.",
+      "leapDay": "29 de febrero",
+      "leapDayLabel": "En años no bisiestos, celebrar el",
+      "feb28": "28 de febrero",
+      "mar1": "1 de marzo",
+      "leapDayInfo": "Para personas nacidas el 29 de febrero.",
+      "saved": "Guardado",
+      "saveError": "No se pudo guardar el ajuste:"
     }
   },
   "messages": {
@@ -107,5 +159,12 @@
   },
   "menu": {
     "title": "Cumpleaños"
+  },
+  "more_apps": {
+    "section": "Descubrir",
+    "title": "Más apps del desarrollador",
+    "subtitle": "Apps para iPhone, iPad, Apple TV y Homey",
+    "action": "Ver",
+    "aria": "Ver más apps del desarrollador en su sitio web"
   }
 }

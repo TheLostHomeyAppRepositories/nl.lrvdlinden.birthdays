@@ -1,17 +1,3 @@
-Geburtstage für Homey
+Nie wieder einen Geburtstag, Hochzeitstag oder Gedenktag vergessen. Alle Termine stehen in einer Liste: selbst eintragen, eine CSV-Datei importieren oder einen iCal-Kalender wie Google Kalender abonnieren. Homey erinnert dich zu einer Uhrzeit deiner Wahl am Tag selbst und auf Wunsch schon ein paar Tage vorher, damit noch Zeit für ein Geschenk bleibt.
 
-Verwalte Geburtstage und erhalte zuverlässige Erinnerungen in Homey. Mit Apps wie WhatsApp for Homey kannst du außerdem persönliche Glückwünsche direkt an das Geburtstagskind senden.
-
-Funktionen:
-- Geburtstage hinzufügen, bearbeiten, suchen und nach Kategorien filtern.
-- Geburtstagsdaten, Alter, Kategorie und Bilder in Flow-Tokens verwenden.
-- Flows für heutige und bevorstehende Geburtstage auslösen.
-- Online-iCal-Kalender abonnieren, einschließlich freigegebener Google-Kalender.
-- Lokale .ics-Kalenderdateien importieren.
-- Verwendet die auf dem Homey des Benutzers eingestellte Zeitzone.
-
-Verwendung:
-Installiere die App, öffne die App-Einstellungen und füge Geburtstage manuell hinzu oder importiere sie per CSV, iCal-Abonnement-URL oder .ics-Datei. Bestehende Geburtstagslisten und Flows bleiben unterstützt.
-
-Unterstützte Sprachen:
-Englisch, Niederländisch, Deutsch, Französisch, Italienisch, Schwedisch, Norwegisch, Spanisch, Dänisch, Russisch, Polnisch, Koreanisch und Arabisch.
+Du möchtest persönlich gratulieren? Schick eine Nachricht über Apps wie WhatsApp for Homey, in der Vorname und Alter automatisch eingesetzt werden, auf Wunsch mit einer Glückwunschkarte als Bild. Widgets auf dem Dashboard zeigen, wer heute, diesen Monat und demnächst feiert, und auch wer am 29. Februar Geburtstag hat, wird nicht vergessen.

@@ -1,7 +1,37 @@
 'use strict';
-const LOCALES={en:'en-GB',nl:'nl-NL',de:'de-DE',fr:'fr-FR',it:'it-IT',sv:'sv-SE',no:'nb-NO',es:'es-ES',da:'da-DK',ru:'ru-RU',pl:'pl-PL',ko:'ko-KR',ar:'ar-SA'};
-function context(homey){const l=homey.i18n.getLanguage();return{language:LOCALES[l]?l:'en',locale:LOCALES[l]||LOCALES.en,timeZone:homey.clock.getTimezone()||'UTC'}}
-function zonedParts(date,locale,timeZone){return Object.fromEntries(new Intl.DateTimeFormat(locale,{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).filter(p=>p.type!=='literal').map(p=>[p.type,p.value]))}
-function birthdayParts(value){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');return m?{year:Number(m[1]),month:m[2],day:m[3]}:null}
-function age(person,now){if(person.isBaby)return null;const b=birthdayParts(person.dateOfBirth);return b?Number(now.year)-b.year-(`${now.month}-${now.day}`<`${b.month}-${b.day}`?1:0):null}
-module.exports={async getBirthdaysToday({homey}){const {language,locale,timeZone}=context(homey);const now=zonedParts(new Date(),locale,timeZone);const todayKey=`${now.month}-${now.day}`;const persons=homey.settings.get('persons')||[];const birthdays=Array.isArray(persons)?persons.filter(p=>{const b=birthdayParts(p.dateOfBirth);return b&&`${b.month}-${b.day}`===todayKey}).map(p=>({name:p.name||'',category:p.category||'',message:p.message||'',imageUrl:p.imageUrl||'https://raw.githubusercontent.com/LRvdLinden/Homey_Brands/main/Birthdays/birthday_card.png',age:age(p,now),isBaby:!!p.isBaby})):[];return{date:todayKey,language,locale,timeZone,birthdays}}};
+
+const dates = require('../../lib/dates');
+
+const LOCALES = { en: 'en-GB', nl: 'nl-NL', de: 'de-DE', fr: 'fr-FR', it: 'it-IT', sv: 'sv-SE', no: 'nb-NO', es: 'es-ES', da: 'da-DK', ru: 'ru-RU', pl: 'pl-PL', ko: 'ko-KR', ar: 'ar-SA' };
+const DEFAULT_CARD = 'https://raw.githubusercontent.com/LRvdLinden/Homey_Brands/main/Birthdays/birthday_card.png';
+
+function context(homey) {
+  const l = homey.i18n.getLanguage();
+  return { language: LOCALES[l] ? l : 'en', locale: LOCALES[l] || LOCALES.en, timeZone: homey.clock.getTimezone() || 'UTC' };
+}
+
+module.exports = {
+  async getBirthdaysToday({ homey }) {
+    const { language, locale, timeZone } = context(homey);
+    // Gregorian date parts in the Homey time zone (independent of the UI locale).
+    const now = dates.zonedParts(new Date(), timeZone);
+    const leapDayMode = homey.settings.get('leapDayMode') === 'mar1' ? 'mar1' : 'feb28';
+    const persons = homey.settings.get('persons');
+    // Paused persons are still shown: pausing only stops triggers and notifications.
+    const birthdays = (Array.isArray(persons) ? persons : [])
+      .filter(p => p && dates.occursOn(p, now, leapDayMode))
+      .map(p => ({
+        name: p.name || '',
+        category: p.category || '',
+        message: p.message || '',
+        // Default card image for display only; the stored setting stays empty.
+        imageUrl: p.imageUrl || DEFAULT_CARD,
+        age: dates.yearsOn(p, now, leapDayMode),
+        isBaby: !!p.isBaby,
+        eventType: dates.eventTypeOf(p),
+        paused: dates.isPaused(p)
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    return { date: `${dates.pad(now.month)}-${dates.pad(now.day)}`, language, locale, timeZone, birthdays };
+  }
+};

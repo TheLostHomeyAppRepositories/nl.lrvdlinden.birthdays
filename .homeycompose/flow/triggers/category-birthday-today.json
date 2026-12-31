@@ -376,6 +376,142 @@
         "ko": "38",
         "ar": "38"
       }
+    },
+    {
+      "name": "first_name",
+      "type": "string",
+      "title": {
+        "en": "First name",
+        "nl": "Voornaam",
+        "de": "Vorname",
+        "fr": "Prénom",
+        "it": "Nome",
+        "sv": "Förnamn",
+        "no": "Fornavn",
+        "es": "Nombre de pila",
+        "da": "Fornavn",
+        "ru": "Имя",
+        "pl": "Imię",
+        "ko": "이름",
+        "ar": "الاسم الأول"
+      },
+      "example": {
+        "en": "Jon",
+        "nl": "Jan",
+        "de": "Max",
+        "fr": "Jean",
+        "it": "Mario",
+        "sv": "Anna",
+        "no": "Per",
+        "es": "María",
+        "da": "Lise",
+        "ru": "Иван",
+        "pl": "Jan",
+        "ko": "길동",
+        "ar": "أحمد"
+      }
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "title": {
+        "en": "Event type",
+        "nl": "Soort gebeurtenis",
+        "de": "Ereignistyp",
+        "fr": "Type d’événement",
+        "it": "Tipo di evento",
+        "sv": "Typ av händelse",
+        "no": "Type hendelse",
+        "es": "Tipo de evento",
+        "da": "Type begivenhed",
+        "ru": "Тип события",
+        "pl": "Rodzaj wydarzenia",
+        "ko": "이벤트 유형",
+        "ar": "نوع المناسبة"
+      },
+      "example": {
+        "en": "Birthday",
+        "nl": "Verjaardag",
+        "de": "Geburtstag",
+        "fr": "Anniversaire",
+        "it": "Compleanno",
+        "sv": "Födelsedag",
+        "no": "Bursdag",
+        "es": "Cumpleaños",
+        "da": "Fødselsdag",
+        "ru": "День рождения",
+        "pl": "Urodziny",
+        "ko": "생일",
+        "ar": "عيد ميلاد"
+      }
+    },
+    {
+      "name": "is_milestone",
+      "type": "boolean",
+      "title": {
+        "en": "Milestone age",
+        "nl": "Kroonjaar",
+        "de": "Runder Geburtstag",
+        "fr": "Âge rond",
+        "it": "Compleanno tondo",
+        "sv": "Jämn ålder",
+        "no": "Rundt år",
+        "es": "Edad redonda",
+        "da": "Rund fødselsdag",
+        "ru": "Юбилей",
+        "pl": "Okrągła rocznica",
+        "ko": "기념 나이",
+        "ar": "سن مميز"
+      },
+      "example": {
+        "en": "true",
+        "nl": "true",
+        "de": "true",
+        "fr": "true",
+        "it": "true",
+        "sv": "true",
+        "no": "true",
+        "es": "true",
+        "da": "true",
+        "ru": "true",
+        "pl": "true",
+        "ko": "true",
+        "ar": "true"
+      }
+    },
+    {
+      "name": "has_image",
+      "type": "boolean",
+      "title": {
+        "en": "Has card image",
+        "nl": "Heeft kaartafbeelding",
+        "de": "Hat Kartenbild",
+        "fr": "A une image de carte",
+        "it": "Ha immagine biglietto",
+        "sv": "Har kortbild",
+        "no": "Har kortbilde",
+        "es": "Tiene imagen de tarjeta",
+        "da": "Har kortbillede",
+        "ru": "Есть изображение открытки",
+        "pl": "Ma obraz kartki",
+        "ko": "카드 이미지 있음",
+        "ar": "يحتوي على صورة بطاقة"
+      },
+      "example": {
+        "en": "true",
+        "nl": "true",
+        "de": "true",
+        "fr": "true",
+        "it": "true",
+        "sv": "true",
+        "no": "true",
+        "es": "true",
+        "da": "true",
+        "ru": "true",
+        "pl": "true",
+        "ko": "true",
+        "ar": "true"
+      }
     }
   ]
 }
